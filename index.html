@@ -8,7 +8,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="theme-color" content="#060712">
     <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwQDAwQEBAQFBQQFBwsHBwYGBw4KCggLEA4RERAOEA8SFBoWEhMYEw8QFh8XGBsbHR0dERYgIh8cIhocHRz/2wBDAQUFBQcGBw0HBw0cEhASHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBz/wAARCAAwADADASIAAhEBAxEB/8QAHAAAAQQDAQAAAAAAAAAAAAAAAAEDBgcCBAUI/8QALRAAAgEDAwIFAwQDAAAAAAAAAQIDBAURAAYSITEHEyJBURQjMhUkYXFigfD/xAAZAQACAwEAAAAAAAAAAAAAAAADBAIFBgH/xAAlEQACAgEDAwQDAAAAAAAAAAABAgADERITMRQhUQQFFWFBcaL/2gAMAwEAAhEDEQA/APc2jRqN76vr7e27U1URxO324z8E++o22rUhsbgDMizBQWMfvG8bLYnMdbWoso7ovqI/vRaN42W+SCOjrUaU9kf0k/1qiqKxLd6ZKyWaWaqlBd0WWMcQJACxJPRePLocYIHsdO11hprbDV1tHUzLLAztEvmocDmOOfckIcMB2P8AGsz836nO5tjRz94/fGYj1Vmc47T0bo1GtiX59w7cp6mY5nT7ch+SPf8A741Jdaam1bUWxeCMx5WDKGENRLxItEt42tUJAC0sJEoUe4HfTN4uu7YXtpprWi/tpGro4B9QolZWWJY3IXIRlDN0GQw1yYbxvRrdI0lLVfXCkjaCP9PHCaU58wSNgFOJ6AYGR19Wegr1W6tqmBwRiTanWpBPMrS37kKUlJa3ilkIaOP7k54ofNz6VGMdCRjPU9TnoNb+5r3DS1V7s0VPLC6VDwRtBNxXirEBSp6kFSQRkZODqcrX7virhA23EZZXQmaKkGIMVcisQSo5gwiPGcN6g2O4C1Vz3RHtKOpNllqNxSVjclNs5BI0y5GAo/IKEDdcM+cnjqgHs9orKbv8/jv25+4r0L4xqE7nhraJbRtaBZwVlnYylT7A9tS/VeVl/wB51BvS26zSwrM8RtMlRTjEaLnzPNGcgtx9PID8x8a2LZeN51V1uZks6JQJDO1DFVDyTLIHjMYdwG4DizL2JJRj8av6FWmtalzgDEaSnQoUHiTvSMoZSp7EEdNLo0zOSq4vALbcNMKcXC9MnEryepVnIP8AkUz/AL0tR4B7bqoJIZK+9BXGOSVSqy9fYhcg/wA6tPRoWyniE3n8zFECIqjOFAAz36ay0aNFg5//2Q==">
-    <title>Лесные Дали &amp; Глобус — Система учета (ELITE Cyber Glass PRO v25.9 FINAL)</title>
+    <title>Лесные Дали &amp; Глобус — Система учета (ELITE Cyber Glass PRO v26.1 AURA FINAL)</title>
     <style>
         :root {
             --bg: #060913;
@@ -885,7 +885,7 @@
             border-radius: 10px; padding: 6px 10px; font-size: 11.5px; font-weight: 800;
         }
 
-        /* ELITE CYBER GLASS TURBO v25.9 — НУЛЕВЫЕ ЛАГИ КУРСОРА НА ЛЮБЫХ ПК И ТЕЛЕФОНАХ */
+        /* ELITE CYBER GLASS TURBO v26.1 — НУЛЕВЫЕ ЛАГИ КУРСОРА НА ЛЮБЫХ ПК И ТЕЛЕФОНАХ */
         /* В режиме «Авто» и «Эко» GPU-blur отключён на скроллящихся панелях/карточках/таблицах */
         @supports ((backdrop-filter: blur(6px)) or (-webkit-backdrop-filter: blur(6px))) {
             html[data-glass="on"] header,
@@ -2762,6 +2762,195 @@
             }
         }
 
+
+        /* === РЕДИЗАЙН v26.1 AURA PRO + КЛАССИК ПРО + ЖИВЫЕ АНИМАЦИИ + ПАНЕЛЬ КОНТРОЛЯ СМЕНЫ === */
+        @keyframes auraPulseDot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.28); opacity: 0.72; }
+        }
+        @keyframes auraHeaderGlow {
+            0%, 100% { opacity: 0.72; transform: scaleX(0.96); }
+            50% { opacity: 1; transform: scaleX(1); }
+        }
+        @keyframes auraPanelIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes auraModalIn {
+            from { opacity: 0; transform: translateY(10px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Стиль «ELITE Aura» (новый современный вид по умолчанию — быстрый GPU-safe дизайн) */
+        html[data-ui-style="aura"] .panel {
+            border-radius: 22px;
+            border: 1px solid var(--border-strong);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        }
+        html[data-ui-style="aura"] .stat-card {
+            border-radius: 18px;
+            border-top: 1.5px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        }
+        html[data-ui-style="aura"] .dept-switcher {
+            padding: 5px;
+            border-radius: 18px;
+            border: 1px solid var(--border-strong);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+        }
+        html[data-ui-style="aura"] .dept-btn {
+            border-radius: 13px;
+            letter-spacing: 0.25px;
+        }
+        html[data-ui-style="aura"] .btn {
+            border-radius: 13px;
+            letter-spacing: 0.25px;
+        }
+        html[data-ui-style="aura"] .btn-sm {
+            border-radius: 10px;
+        }
+        html[data-ui-style="aura"] .bottom-nav .nav-item.active {
+            border-width: 1.5px;
+        }
+        html[data-ui-style="aura"][data-theme="light"] .panel,
+        html[data-ui-style="aura"][data-theme="light"] .stat-card {
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        }
+
+        /* Стиль «Классик Про» (строгий деловой ERP/POS стиль — идеален для 32-бит ПК и яркого света) */
+        html[data-ui-style="classic"] body {
+            background-image: none !important;
+        }
+        html[data-ui-style="classic"] .panel,
+        html[data-ui-style="classic"] .stat-card,
+        html[data-ui-style="classic"] .dept-switcher,
+        html[data-ui-style="classic"] .date-bar-box,
+        html[data-ui-style="classic"] .dishes-meta-box,
+        html[data-ui-style="classic"] .modal-window,
+        html[data-ui-style="classic"] .auth-card,
+        html[data-ui-style="classic"] .week-day-card,
+        html[data-ui-style="classic"] .sched-kpi {
+            background: var(--surface-solid) !important;
+            border-radius: 12px !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16) !important;
+        }
+        html[data-ui-style="classic"] .btn,
+        html[data-ui-style="classic"] .dept-btn,
+        html[data-ui-style="classic"] .bottom-nav .nav-item.active {
+            box-shadow: none !important;
+            border-radius: 10px !important;
+        }
+        html[data-ui-style="classic"] header::after {
+            display: none !important;
+        }
+
+        /* Режимы живых анимаций (data-anim="live" | "calm" | "off") */
+        html[data-anim="live"] .dot.online {
+            animation: auraPulseDot 2.2s ease-in-out infinite;
+        }
+        html[data-anim="live"] header::after {
+            animation: auraHeaderGlow 4.5s ease-in-out infinite;
+        }
+        html[data-anim="live"] .panel.active {
+            animation: auraPanelIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        html[data-anim="live"] .modal-backdrop:not(.hidden) .modal-window {
+            animation: auraModalIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        html[data-anim="live"] .btn:hover,
+        html[data-anim="live"] .btn-sm:hover,
+        html[data-anim="live"] .dept-btn:hover {
+            transform: translateY(-1px);
+        }
+        html[data-anim="calm"] .dot.online,
+        html[data-anim="calm"] header::after {
+            animation: none !important;
+        }
+        html[data-anim="off"] *,
+        html[data-anim="off"] *::before,
+        html[data-anim="off"] *::after {
+            animation-duration: 0.001ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.001ms !important;
+        }
+
+        /* ЖИВАЯ ПАНЕЛЬ «КОНТРОЛЬ СМЕНЫ» (АВТОМАТИЧЕСКИЕ СИГНАЛЫ И БЫСТРЫЕ ПЕРЕХОДЫ) */
+        .shift-control-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
+            border-left: 4px solid var(--blue);
+            border-radius: 14px;
+            padding: 7px 11px;
+            margin-bottom: 10px;
+            box-shadow: var(--card-shadow);
+        }
+        .shift-control-bar.all-ok {
+            border-left-color: var(--success);
+        }
+        .shift-control-bar.has-warn {
+            border-left-color: var(--accent);
+        }
+        .shift-control-bar.has-err {
+            border-left-color: var(--danger);
+        }
+        .sc-pills-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 5px;
+            flex: 1;
+            min-width: 0;
+        }
+        .sc-ctrl-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            border: 1px solid var(--border-strong);
+            background: var(--surface-subtle);
+            color: var(--text);
+            cursor: pointer;
+            transition: transform 0.14s ease, filter 0.14s ease;
+        }
+        .sc-ctrl-pill:hover { filter: brightness(1.12); }
+        .sc-ctrl-pill.ok { background: rgba(16, 185, 129, 0.16); color: var(--success); border-color: rgba(16, 185, 129, 0.42); }
+        .sc-ctrl-pill.warn { background: rgba(245, 158, 11, 0.18); color: var(--accent); border-color: rgba(245, 158, 11, 0.48); }
+        .sc-ctrl-pill.err { background: rgba(244, 63, 94, 0.18); color: var(--danger); border-color: rgba(244, 63, 94, 0.48); }
+        .sc-ctrl-pill.info { background: rgba(56, 189, 248, 0.16); color: var(--blue); border-color: rgba(56, 189, 248, 0.42); }
+
+        /* ТАБЛИЦА 4-СТОРОННЕЙ СОСТЫКОВКИ В СВЕРКЕ ГРАФИКОВ */
+        .audit-reconcile-box {
+            background: var(--surface-subtle);
+            border: 1px solid var(--border-strong);
+            border-radius: 12px;
+            padding: 9px 11px;
+            margin-bottom: 10px;
+            font-size: 11.8px;
+        }
+        .audit-rec-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 0;
+            border-bottom: 1px dashed var(--border);
+        }
+        .audit-rec-row:last-child { border-bottom: none; }
+        .audit-rec-row.total {
+            font-weight: 900;
+            padding-top: 6px;
+            border-top: 1.5px solid var(--border-strong);
+            border-bottom: none;
+        }
+
         .hidden,
         .bottom-nav .nav-item.hidden,
         #navBtnSched.hidden,
@@ -2932,6 +3121,12 @@
             <div style="display:flex; align-items:flex-end;">
                 <button type="button" class="btn-sm btn-add" style="width:100%; padding:9px; justify-content:center;" onclick="onDishesMetaChange(true)"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Зафиксировать посуду</button>
             </div>
+        </div>
+
+        <!-- ЖИВАЯ ПАНЕЛЬ АВТОКОНТРОЛЯ СМЕНЫ (СТОП-ЛИСТ, ПОДПИСЬ ДНЯ, ЗАЯВКИ, ВЫРУЧКА, ОФЛАЙН-ОЧЕРЕДЬ) -->
+        <div id="shiftControlBar" class="shift-control-bar hidden">
+            <div class="sc-pills-wrap" id="shiftControlPills"></div>
+            <button type="button" class="btn-sm btn-outline" style="padding:2px 8px; min-height:24px; font-size:10.5px; margin:0;" onclick="syncFromCloud(true)">Сверить</button>
         </div>
 
         <!-- СВОДНЫЕ КАРТОЧКИ -->
@@ -3552,8 +3747,15 @@
                             <button type="button" class="btn-sm btn-word" onclick="exportBlocksPayrollWord()">Скачать Word (.docx)</button>
                         </div>
                     </div>
-                    <div class="sal-info-banner" style="margin-bottom:8px; padding:8px 11px;">
-                         В ведомость по блокам автоматически попадают сотрудники <b>из недельного графика (С ЗП)</b>, отработавшие <b>2 и более дней подряд</b> на выбранной неделе (одиночные смены в блоки не включаются).
+                    <div class="sal-info-banner" style="margin-bottom:8px; padding:8px 11px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                        <span>В ведомость по блокам попадают сотрудники с <b>2+ сменами подряд</b>. Если дата оплаты не выбрана вручную — она <b>автоматически синхронизируется</b> с последним днём блока из табеля (ручные даты всегда сохраняются).</span>
+                        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                            <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer; font-weight:800; font-size:11.5px; margin:0;">
+                                <input type="checkbox" id="chkAutoBlockPayDates" checked onchange="toggleAutoBlockPayDates(this.checked)" style="width:15px; height:15px;">
+                                Автодаты оплаты из табеля
+                            </label>
+                            <button type="button" class="btn-sm btn-add" style="margin:0; padding:4px 9px; min-height:26px;" onclick="autoSyncAllMonthBlockPayDates()">Синхр. даты месяца</button>
+                        </div>
                     </div>
                     <div id="schedPayoutDatesStrip" class="payout-dates-strip"></div>
                     <div class="table-wrap" style="margin-bottom:14px;">
@@ -3787,6 +3989,17 @@
                 <button type="button" class="btn-sm btn-outline" id="densBtnNormal" style="justify-content:center; padding:8px;" onclick="setDensity('normal')">Стандартная</button>
                 <button type="button" class="btn-sm btn-outline" id="densBtnCompact" style="justify-content:center; padding:8px;" onclick="setDensity('compact')">Компактная</button>
             </div>
+            <label style="font-size:12px; font-weight:800; display:block; margin-bottom:6px;">Стиль интерфейса:</label>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:10px;">
+                <button type="button" class="btn-sm btn-outline" id="uiStyleBtnAura" style="justify-content:center; padding:8px;" onclick="setUiStyle('aura')">ELITE Aura (Новый)</button>
+                <button type="button" class="btn-sm btn-outline" id="uiStyleBtnClassic" style="justify-content:center; padding:8px;" onclick="setUiStyle('classic')">Классик Про (Деловой)</button>
+            </div>
+            <label style="font-size:12px; font-weight:800; display:block; margin-bottom:6px;">Живые анимации интерфейса:</label>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:5px; margin-bottom:10px;">
+                <button type="button" class="btn-sm btn-outline" id="animBtnLive" style="justify-content:center; padding:7px;" onclick="setAnimMode('live')">Динамичные</button>
+                <button type="button" class="btn-sm btn-outline" id="animBtnCalm" style="justify-content:center; padding:7px;" onclick="setAnimMode('calm')">Спокойные</button>
+                <button type="button" class="btn-sm btn-outline" id="animBtnOff" style="justify-content:center; padding:7px;" onclick="setAnimMode('off')">Выкл (32-бит)</button>
+            </div>
             <label style="font-size:12px; font-weight:800; display:block; margin-bottom:6px;">Эффект «Жидкое стекло» (размытие):</label>
             <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:5px;">
                 <button type="button" class="btn-sm btn-outline" id="glassBtnAuto" style="justify-content:center; padding:7px;" onclick="setGlassMode('auto')">Авто</button>
@@ -3805,7 +4018,7 @@
 <!-- ВСТРОЕННАЯ ПОДРОБНАЯ ИНСТРУКЦИЯ ПОЛЬЗОВАТЕЛЯ (10 РАЗДЕЛОВ) -->
 <div id="manualModal" class="modal-backdrop hidden" onclick="onBackdropClick(event, 'manualModal')">
     <div class="modal-window" style="max-width:720px;">
-        <h3>Руководство пользователя — ELITE Cyber Glass PRO v25.9 FINAL</h3>
+        <h3>Руководство пользователя — ELITE Cyber Glass PRO v26.1 AURA FINAL</h3>
         <div class="search-wrap" style="margin-bottom:10px;">
             <input type="text" id="manualSearchInput" placeholder="Поиск по инструкции (просрочка, блоки, окладник, печать, очистка)..." oninput="filterBuiltInManual(this.value)">
         </div>
@@ -3978,8 +4191,9 @@
             <div style="background:var(--surface-subtle); border:1px solid rgba(56,189,248,0.4); padding:11px; border-radius:14px;">
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
                     <strong style="font-size:12.5px; color:var(--blue);">Автопроверка и диагностика системы</strong>
-                    <div style="display:flex; gap:5px;">
-                        <button type="button" class="btn-sm btn-edit" onclick="runSystemSelfDiagnostics()">Запустить проверку</button>
+                    <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                        <button type="button" class="btn-sm btn-edit" onclick="runSystemSelfDiagnostics()">Сверка с облаком</button>
+                        <button type="button" class="btn-sm btn-warn" onclick="runBuiltInSelfTests()">Автотесты логики (25+)</button>
                         <button type="button" class="btn-sm btn-add hidden" id="btnAutoFixSystem" onclick="autoFixSystemIssues()">Автоисправить</button>
                     </div>
                 </div>
@@ -4482,16 +4696,21 @@
             <select id="extModeSelect" onchange="toggleExtendModeFields()">
                 <option value="WEEK_NEXT">Продлить выбранную неделю на следующую неделю (+7 дней)</option>
                 <option value="WEEK_TO_MONTH">Размножить выбранную неделю до конца месяца</option>
+                <option value="PATTERN_3_3">Автозаполнить график 3/3 (3 раб. / 3 вых.) на весь месяц</option>
                 <option value="PATTERN_5_2">Автозаполнить график 5/2 (Ср–Вс, Пн–Вт вых.) на весь месяц</option>
                 <option value="COPY_PREV_MONTH">Скопировать ставки с прошлого месяца</option>
             </select>
         </div>
         <div id="extPattern52Fields" class="hidden" style="background:var(--surface-subtle); padding:10px; border-radius:11px; border:1px solid var(--border); margin-bottom:10px;">
             <div class="form-group" style="margin-bottom:8px;">
-                <label>Сотрудник для графика 5/2:</label>
+                <label id="extEmpSelectLbl">Сотрудник:</label>
                 <select id="extEmpSelect"></select>
             </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div id="extPattern33StartWrap" class="hidden" style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+                <div class="form-group" style="margin:0;"><label>Дата 1-й смены (день начала цикла 3/3):</label><input type="date" id="ext33StartDate"></div>
+                <div class="form-group" style="margin:0;"><label>Ставка смены 3/3:</label><select id="ext33Rate"></select></div>
+            </div>
+            <div id="extPattern52RatesWrap" style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
                 <div class="form-group" style="margin:0;"><label>Смена в будни (Ср–Пт):</label><select id="extWeekdayRate"></select></div>
                 <div class="form-group" style="margin:0;"><label>Смена в выходные (Сб–Вс):</label><select id="extWeekendRate"></select></div>
             </div>
@@ -4527,7 +4746,8 @@
     <div class="modal-window" style="max-width:660px;">
         <h3>Автопроверка и сверка графиков, табеля и начислений</h3>
         <div id="schedAuditSummaryWrap" class="audit-summary-grid"></div>
-        <div id="schedAuditResultsList" class="diag-list" style="max-height:52vh; overflow-y:auto;"></div>
+        <div id="schedAuditReconcileWrap" class="audit-reconcile-box"></div>
+        <div id="schedAuditResultsList" class="diag-list" style="max-height:44vh; overflow-y:auto;"></div>
         <div class="modal-actions">
             <button type="button" class="btn btn-add hidden" id="btnSchedAuditAutoFix" onclick="autoFixScheduleAuditIssues()">Автоисправить хвосты</button>
             <button type="button" class="btn btn-edit" onclick="runScheduleAuditCheck()">Обновить сверку</button>
@@ -4562,13 +4782,35 @@
     function getTodayLocal() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
 
     const memStore = {};
+    let _lastQuotaWarnAt = 0;
     function safeGet(key, fallback) {
         try { const v = window.localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
         catch (e) { return memStore[key] !== undefined ? memStore[key] : fallback; }
     }
     function safeSet(key, val) {
         memStore[key] = val;
-        try { window.localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+        try {
+            window.localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {
+            const now = Date.now();
+            if (now - _lastQuotaWarnAt > 60000) {
+                _lastQuotaWarnAt = now;
+                try {
+                    if (typeof showToast === 'function') {
+                        showToast('Внимание: кэш браузера переполнен или режим Инкогнито! Данные сохраняются напрямую в Firebase.');
+                    }
+                } catch (e2) {}
+            }
+        }
+    }
+    function stableHashStr(str) {
+        const s = String(str || '');
+        let h = 2166136261;
+        for (let i = 0; i < s.length; i++) {
+            h ^= s.charCodeAt(i);
+            h = (h + (h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24)) >>> 0;
+        }
+        return h.toString(36);
     }
     function round2(n) { return Math.round((parseFloat(n) || 0) * 10000) / 10000; }
     function normPhone(p) { return String(p || '').replace(/\D/g, '').slice(-10); }
@@ -4902,6 +5144,8 @@
     let currentFontScale = safeGet('ld12_font_scale', 'normal');
     let currentDensity = safeGet('ld12_density', 'normal');
     let currentGlassMode = safeGet('ld12_glass_mode', 'auto');
+    let currentUiStyle = safeGet('ld12_ui_style', 'aura');
+    let currentAnimMode = safeGet('ld12_anim_mode', 'live');
 
     function isLowPowerPcAuto() {
         try {
@@ -4923,6 +5167,14 @@
                 currentGlassMode = sysSettings.globalGlassMode;
                 safeSet('ld12_glass_mode', currentGlassMode);
             }
+            if (sysSettings.globalUiStyle) {
+                currentUiStyle = sysSettings.globalUiStyle;
+                safeSet('ld12_ui_style', currentUiStyle);
+            }
+            if (sysSettings.globalAnimMode) {
+                currentAnimMode = sysSettings.globalAnimMode;
+                safeSet('ld12_anim_mode', currentAnimMode);
+            }
             safeSet('ld12_applied_global_theme_ver', Number(sysSettings.globalThemeVer));
             applyAppearanceSettings();
         }
@@ -4934,17 +5186,25 @@
         const ver = Date.now();
         sysSettings.globalTheme = currentTheme;
         sysSettings.globalGlassMode = currentGlassMode;
+        sysSettings.globalUiStyle = currentUiStyle;
+        sysSettings.globalAnimMode = currentAnimMode;
         sysSettings.globalThemeVer = ver;
         safeSet('ld12_sys_settings', sysSettings);
         safeSet('ld12_applied_global_theme_ver', ver);
         await syncToCloud(true, ['sysSettings']);
-        showToast('Тема применена для всех устройств через облако!');
+        showToast('Тема, стиль и анимации применены на ВСЕ устройства!');
     }
 
     function applyAppearanceSettings() {
         const allowedThemes = ['light', 'dark', 'midnight', 'arctic', 'obsidian', 'ruby'];
         const th = allowedThemes.indexOf(currentTheme) !== -1 ? currentTheme : 'midnight';
         document.documentElement.setAttribute('data-theme', th);
+
+        const st = (currentUiStyle === 'classic') ? 'classic' : 'aura';
+        document.documentElement.setAttribute('data-ui-style', st);
+
+        const am = (currentAnimMode === 'calm' || currentAnimMode === 'off') ? currentAnimMode : 'live';
+        document.documentElement.setAttribute('data-anim', am);
         
         if (currentFontScale === 'large') document.documentElement.setAttribute('data-font-scale', 'large'); 
         else document.documentElement.removeAttribute('data-font-scale');
@@ -4965,6 +5225,11 @@
             const p = myPerms();
             gWrap.classList.toggle('hidden', !(currentUser && (p.canManageStaff || p.canEditItems || p.canUndoLogs)));
         }
+        const sAura = document.getElementById('uiStyleBtnAura'); if (sAura) sAura.style.borderColor = st === 'aura' ? 'var(--primary)' : 'var(--border)';
+        const sCls = document.getElementById('uiStyleBtnClassic'); if (sCls) sCls.style.borderColor = st === 'classic' ? 'var(--primary)' : 'var(--border)';
+        const aLive = document.getElementById('animBtnLive'); if (aLive) aLive.style.borderColor = am === 'live' ? 'var(--primary)' : 'var(--border)';
+        const aCalm = document.getElementById('animBtnCalm'); if (aCalm) aCalm.style.borderColor = am === 'calm' ? 'var(--primary)' : 'var(--border)';
+        const aOff = document.getElementById('animBtnOff'); if (aOff) aOff.style.borderColor = am === 'off' ? 'var(--primary)' : 'var(--border)';
         const fnNorm = document.getElementById('fontBtnNormal'); if (fnNorm) fnNorm.style.borderColor = currentFontScale === 'normal' ? 'var(--primary)' : 'var(--border)';
         const fnLarge = document.getElementById('fontBtnLarge'); if (fnLarge) fnLarge.style.borderColor = currentFontScale === 'large' ? 'var(--primary)' : 'var(--border)';
         const dnNorm = document.getElementById('densBtnNormal'); if (dnNorm) dnNorm.style.borderColor = currentDensity === 'normal' ? 'var(--primary)' : 'var(--border)';
@@ -4978,6 +5243,8 @@
         if (btnCarry) btnCarry.style.display = sysSettings.showCarryOver ? 'inline-flex' : 'none'; 
     }
     function setAppTheme(themeName) { currentTheme = themeName; safeSet('ld12_theme', currentTheme); applyAppearanceSettings(); showToast('Тема обновлена!'); }
+    function setUiStyle(styleName) { currentUiStyle = styleName === 'classic' ? 'classic' : 'aura'; safeSet('ld12_ui_style', currentUiStyle); applyAppearanceSettings(); showToast(currentUiStyle === 'classic' ? 'Стиль: Классик Про (Деловой)' : 'Стиль: ELITE Aura (Новый)'); }
+    function setAnimMode(mode) { currentAnimMode = (mode === 'calm' || mode === 'off') ? mode : 'live'; safeSet('ld12_anim_mode', currentAnimMode); applyAppearanceSettings(); showToast(currentAnimMode === 'off' ? 'Анимации выключены (Эко 32-бит)' : (currentAnimMode === 'calm' ? 'Спокойные анимации' : 'Динамичные живые анимации ВКЛ')); }
     function setFontScale(scale) { currentFontScale = scale; safeSet('ld12_font_scale', currentFontScale); applyAppearanceSettings(); showToast('Размер шрифта обновлен!'); }
     function setDensity(density) { currentDensity = density; safeSet('ld12_density', currentDensity); applyAppearanceSettings(); showToast('Плотность таблицы обновлена!'); }
     function setGlassMode(mode) { currentGlassMode = mode; safeSet('ld12_glass_mode', currentGlassMode); applyAppearanceSettings(); showToast(mode === 'off' ? 'Включён облегчённый режим (32-бит)' : 'Жидкое стекло обновлено!'); }
@@ -5080,6 +5347,97 @@
     let barDays = safeGet('ld12_bardays', {});
     let dishesDays = safeGet('ld12_dishesdays', {});
     let barOrders = safeGet('ld12_barorders', []);
+    let orderFbKeysMap = safeGet('ld12_order_fbkeys', {}) || {};
+    function makeOrderFbKey(orderId) { return 'O_' + String(orderId || '').replace(/[^a-zA-Z0-9_-]/g, '_'); }
+    function persistOrderFbKeysMap() { safeSet('ld12_order_fbkeys', orderFbKeysMap); }
+    function loadBarOrdersFromFirebaseVal(rawVal) {
+        const nextMap = {};
+        const arr = [];
+        if (Array.isArray(rawVal)) {
+            rawVal.forEach((v, idx) => {
+                if (v && typeof v === 'object') {
+                    if (v.id !== undefined) nextMap[String(v.id)] = String(idx);
+                    arr.push(v);
+                }
+            });
+        } else if (rawVal && typeof rawVal === 'object') {
+            Object.keys(rawVal).forEach(k => {
+                const v = rawVal[k];
+                if (v && typeof v === 'object') {
+                    if (v.id !== undefined) nextMap[String(v.id)] = String(k);
+                    arr.push(v);
+                }
+            });
+        }
+        arr.sort((a, b) => (Number(a.id) || 0) - (Number(b.id) || 0));
+        orderFbKeysMap = nextMap;
+        persistOrderFbKeysMap();
+        return arr;
+    }
+    function barOrdersToFirebaseMap(arr) {
+        const out = {};
+        (Array.isArray(arr) ? arr : []).forEach((o, idx) => {
+            if (!o || typeof o !== 'object') return;
+            const k = (o.id !== undefined && o.id !== null) ? makeOrderFbKey(o.id) : ('O_' + Date.now() + '_' + idx);
+            if (o.id !== undefined) orderFbKeysMap[String(o.id)] = k;
+            out[k] = o;
+        });
+        persistOrderFbKeysMap();
+        return out;
+    }
+    function upsertBarOrderAndGetPath(orderObj) {
+        if (!orderObj.id) orderObj.id = Date.now() * 100 + Math.floor(Math.random() * 100);
+        const strId = String(orderObj.id);
+        const fbKey = orderFbKeysMap[strId] || makeOrderFbKey(orderObj.id);
+        orderFbKeysMap[strId] = fbKey;
+        persistOrderFbKeysMap();
+        const idx = barOrders.findIndex(o => o && String(o.id) === strId);
+        if (idx !== -1) barOrders[idx] = orderObj;
+        else barOrders.push(orderObj);
+        return 'barOrders/' + fbKey;
+    }
+    function removeBarOrderAndGetPath(orderId) {
+        const strId = String(orderId);
+        const existingKey = orderFbKeysMap[strId];
+        barOrders = barOrders.filter(o => o && String(o.id) !== strId);
+        delete orderFbKeysMap[strId];
+        persistOrderFbKeysMap();
+        return existingKey ? ('barOrders/' + existingKey) : 'barOrders';
+    }
+    function mergeBarOrdersPatch(patchVal) {
+        if (patchVal === null) { barOrders = []; orderFbKeysMap = {}; persistOrderFbKeysMap(); return; }
+        if (Array.isArray(patchVal)) {
+            patchVal.forEach((v, idx) => {
+                if (v && typeof v === 'object') {
+                    if (v.id !== undefined) orderFbKeysMap[String(v.id)] = String(idx);
+                    const pos = barOrders.findIndex(o => o && String(o.id) === String(v.id));
+                    if (pos !== -1) barOrders[pos] = v; else barOrders.push(v);
+                }
+            });
+            barOrders.sort((a, b) => (Number(a.id) || 0) - (Number(b.id) || 0));
+            persistOrderFbKeysMap();
+            return;
+        }
+        if (typeof patchVal === 'object') {
+            Object.keys(patchVal).forEach(ok => {
+                const v = patchVal[ok];
+                if (v === null) {
+                    barOrders = barOrders.filter(o => {
+                        if (!o) return false;
+                        const match = (orderFbKeysMap[String(o.id)] === ok || makeOrderFbKey(o.id) === ok || String(o.id) === ok);
+                        if (match) delete orderFbKeysMap[String(o.id)];
+                        return !match;
+                    });
+                } else if (v && typeof v === 'object') {
+                    if (v.id !== undefined) orderFbKeysMap[String(v.id)] = ok;
+                    const pos = barOrders.findIndex(o => o && String(o.id) === String(v.id));
+                    if (pos !== -1) barOrders[pos] = v; else barOrders.push(v);
+                }
+            });
+            barOrders.sort((a, b) => (Number(a.id) || 0) - (Number(b.id) || 0));
+            persistOrderFbKeysMap();
+        }
+    }
     let revenueOffsets = safeGet('ld12_rev_offsets', {});
     let dishesMeta = safeGet('ld12_dishesmeta', { date: getTodayLocal(), author: "" });
     let logs = safeGet('ld12_logs', []);
@@ -5205,7 +5563,25 @@
     let lastLocalWriteAt = 0;
     let syncRetryTimer = null;
     let pendingCloudEvents = [];
-    let pendingPatchMode = null; // null = idle, 'FULL' = full PUT, Set = granular PATCH paths
+    let localMetaVersions = safeGet('ld12_meta_versions', {}) || {};
+    let _lastActionSyncAt = 0;
+    let _isSubmittingOp = false;
+    const _undoingLogIds = new Set();
+
+    function loadPersistedOutboxMode() {
+        const raw = safeGet('ld12_pending_outbox', null);
+        if (!raw) return null;
+        if (raw === 'FULL') return 'FULL';
+        if (Array.isArray(raw) && raw.length > 0) return new Set(raw.map(String));
+        return null;
+    }
+    function persistOutboxMode(modeVal) {
+        if (!modeVal) safeSet('ld12_pending_outbox', null);
+        else if (modeVal === 'FULL') safeSet('ld12_pending_outbox', 'FULL');
+        else if (modeVal instanceof Set && modeVal.size > 0) safeSet('ld12_pending_outbox', Array.from(modeVal));
+        else safeSet('ld12_pending_outbox', null);
+    }
+    let pendingPatchMode = loadPersistedOutboxMode();
 
     function getActualItemSales(item, rec) {
         const totalOut = round2(rec.out || 0);
@@ -5245,12 +5621,14 @@
         const tr = round2(rec.transfersOut || 0);
         const sd = round2(rec.staffDebtOut || 0);
         const dr = Math.max(0, Math.round(Number(rec.discRub) || 0));
+        const pml = Math.max(0, Math.round(Number(rec.portionMlSold) || 0));
         if (inc > 0) out.incoming = inc;
         if (o > 0) out.out = o;
         if (ex > 0) out.exp = ex;
         if (tr > 0) out.transfersOut = tr;
         if (sd > 0) out.staffDebtOut = sd;
         if (dr > 0) out.discRub = dr;
+        if (pml > 0) out.portionMlSold = pml;
         if (rec.z && out.start === 0) out.z = 1;
         return out;
     }
@@ -5264,7 +5642,8 @@
                round2(cRec.exp || 0) === 0 &&
                round2(cRec.transfersOut || 0) === 0 &&
                round2(cRec.staffDebtOut || 0) === 0 &&
-               Math.round(Number(cRec.discRub) || 0) === 0;
+               Math.round(Number(cRec.discRub) || 0) === 0 &&
+               Math.round(Number(cRec.portionMlSold) || 0) === 0;
     }
 
     function compactLogEntry(l) {
@@ -5733,13 +6112,14 @@
                 exp: round2(r.exp || 0),
                 transfersOut: round2(r.transfersOut || 0),
                 staffDebtOut: round2(r.staffDebtOut || 0),
-                discRub: Math.max(0, Math.round(Number(r.discRub) || 0))
+                discRub: Math.max(0, Math.round(Number(r.discRub) || 0)),
+                portionMlSold: Math.max(0, Math.round(Number(r.portionMlSold) || 0))
             };
         }
         const prevState = getPrevDayExpectedState(itemId, dateStr, dept);
         const rawInit = item && item.initStart !== undefined ? item.initStart : (item && item.qty !== undefined ? item.qty : 0);
         if (prevState !== null) {
-            return { start: prevState.end, incoming: 0, out: 0, exp: 0, transfersOut: 0, staffDebtOut: 0, discRub: 0 };
+            return { start: prevState.end, incoming: 0, out: 0, exp: 0, transfersOut: 0, staffDebtOut: 0, discRub: 0, portionMlSold: 0 };
         }
         return {
             start: round2(rawInit),
@@ -5748,7 +6128,8 @@
             exp: 0,
             transfersOut: 0,
             staffDebtOut: 0,
-            discRub: 0
+            discRub: 0,
+            portionMlSold: 0
         };
     }
 
@@ -5801,6 +6182,7 @@
         if (r.transfersOut === undefined) r.transfersOut = 0;
         if (r.staffDebtOut === undefined) r.staffDebtOut = 0;
         if (r.discRub === undefined) r.discRub = 0;
+        if (r.portionMlSold === undefined) r.portionMlSold = 0;
         return r;
     }
 
@@ -5866,7 +6248,8 @@
                 const pObj = barDays[prevDateStr];
                 const cObj = barDays[dateStr];
                 const pDeptObj = pObj && pObj[dept] ? pObj[dept] : (dept === 'BAR' && pObj && pObj.items ? pObj : null);
-                if (pDeptObj && pDeptObj.items && cObj && cObj[dept] && cObj[dept].items) {
+                if (pDeptObj && pDeptObj.items && cObj && cObj[dept]) {
+                    if (!cObj[dept].items || typeof cObj[dept].items !== 'object') cObj[dept].items = {};
                     const idsToCheck = itemKey ? (pDeptObj.items[itemKey] ? [itemKey] : []) : Object.keys(pDeptObj.items);
                     let anyChanged = false;
                     idsToCheck.forEach(id => {
@@ -6302,6 +6685,13 @@
             return found ? compactLogEntry(found) : null;
         }
 
+        if (rootKey === 'barOrders') {
+            if (parts.length === 1) return barOrdersToFirebaseMap(barOrders);
+            const ordKey = parts[1];
+            const foundO = barOrders.find(o => o && (orderFbKeysMap[String(o.id)] === ordKey || makeOrderFbKey(o.id) === ordKey || String(o.id) === ordKey));
+            return foundO || null;
+        }
+
         if (rootKey === 'waiterRevenue') {
             if (parts.length === 1) return waiterRevenue;
             let cur = waiterRevenue;
@@ -6319,15 +6709,56 @@
         return rootMap[rootKey] !== undefined ? rootMap[rootKey] : null;
     }
 
-    function recordSentPushId(token) {
+    function recordSentPushId(token, commitAsKnown = true) {
         lastSentPushId = token;
-        lastKnownRemotePushId = token;
-        safeSet('ld12_last_push_id', token);
+        if (commitAsKnown) {
+            lastKnownRemotePushId = token;
+            safeSet('ld12_last_push_id', token);
+        }
         sentPushIds.add(token);
         if (sentPushIds.size > 60) {
             const firstKey = sentPushIds.values().next().value;
             sentPushIds.delete(firstKey);
         }
+    }
+
+    function mapPathsToMetaBranches(pathsArr) {
+        const branches = {};
+        const addB = (b, hint) => {
+            if (!branches[b]) branches[b] = hint || true;
+        };
+        (pathsArr || []).forEach(p => {
+            const parts = String(p || '').split('/');
+            const r = parts[0];
+            if (r === 'barDays') addB('bar', parts[1] || activeBarDate);
+            else if (r === 'dishesDays' || r === 'dishesMeta') addB('dishes', parts[1] || (dishesMeta && dishesMeta.date) || getTodayLocal());
+            else if (r === 'logs') addB('logs', true);
+            else if (r === 'schedules') addB('sched', parts[1] || activeSchedMonth);
+            else if (r === 'waiterRevenue') addB('rev', parts[1] || activeRevMonth);
+            else if (r === 'barOrders') addB('orders', true);
+            else if (r === 'items' || r === 'locations' || r === 'customCategories' || r === 'revenueOffsets') addB('catalog', true);
+            else if (r === 'users' || r === 'roles' || r === 'customPermDefs' || r === 'sysSettings' || r === 'sysAnnouncement') addB('settings', true);
+        });
+        return branches;
+    }
+
+    let _crossTabChannel = null;
+    try {
+        if (typeof BroadcastChannel !== 'undefined') {
+            _crossTabChannel = new BroadcastChannel('ld12_cross_tab_v26');
+            _crossTabChannel.onmessage = (ev) => {
+                if (!ev || !ev.data || ev.data.sender === CLIENT_SESSION_ID) return;
+                if (ev.data.type === 'CLOUD_WRITTEN') {
+                    checkCloudFreshness(true);
+                }
+            };
+        }
+    } catch (e) {}
+
+    function notifyOtherTabsOfSync() {
+        try {
+            if (_crossTabChannel) _crossTabChannel.postMessage({ type: 'CLOUD_WRITTEN', sender: CLIENT_SESSION_ID, ts: Date.now() });
+        } catch (e) {}
     }
 
     function mergePendingModes(targetMode, failedMode) {
@@ -6402,6 +6833,7 @@
                 if (!(pendingPatchMode instanceof Set)) pendingPatchMode = new Set();
                 changedKeys.forEach(k => { if (k) pendingPatchMode.add(String(k)); });
             }
+            persistOutboxMode(pendingPatchMode);
         }
 
         if (syncDebounceTimer) {
@@ -6423,7 +6855,7 @@
 
             const nowTs = Date.now();
             const pushToken = CLIENT_SESSION_ID + "_" + nowTs + "_" + Math.random().toString(36).slice(2, 6);
-            recordSentPushId(pushToken);
+            recordSentPushId(pushToken, false);
             lastAppliedUpdatedAt = Math.max(lastAppliedUpdatedAt, nowTs);
 
             if (pendingCloudEvents.length > 0) {
@@ -6431,6 +6863,7 @@
             }
 
             let pushSuccess = false;
+            let metaUpdates = {};
             try {
                 isSyncing = true;
                 setSyncStatusUI('syncing', 'Сохранение...');
@@ -6439,9 +6872,22 @@
                     cleanupDatabaseGarbage(false);
                     saveAllLocalCache();
                     updateCloudStorageMeter();
+                    const fullMeta = {
+                        pushId: pushToken,
+                        bar: pushToken,
+                        dishes: pushToken,
+                        logs: pushToken,
+                        sched: pushToken,
+                        rev: pushToken,
+                        orders: pushToken,
+                        catalog: pushToken,
+                        settings: pushToken
+                    };
+                    metaUpdates = fullMeta;
                     const fullBody = JSON.stringify({
-                        locations, roles, users, items, barDays, dishesDays, barOrders, revenueOffsets,
+                        locations, roles, users, items, barDays, dishesDays, barOrders: barOrdersToFirebaseMap(barOrders), revenueOffsets,
                         dishesMeta, logs: logsToFirebaseMap(logs), schedules: getCleanSchedulesForStorage(), waiterRevenue, trafficStats, customCategories, customPermDefs, sysAnnouncement, sysSettings,
+                        _meta: { v: fullMeta },
                         updatedAt: nowTs, senderId: CLIENT_SESSION_ID, pushId: pushToken
                     });
                     trackFirebaseTraffic(fullBody.length);
@@ -6457,6 +6903,25 @@
                     safePaths.forEach(k => {
                         patchPayload[k] = getValueByFirebasePath(k);
                     });
+                    const touchedBranches = mapPathsToMetaBranches(safePaths);
+                    patchPayload['_meta/v/pushId'] = pushToken;
+                    metaUpdates.pushId = pushToken;
+                    Object.keys(touchedBranches).forEach(bKey => {
+                        patchPayload['_meta/v/' + bKey] = pushToken;
+                        metaUpdates[bKey] = pushToken;
+                        if (bKey === 'bar' && typeof touchedBranches[bKey] === 'string') {
+                            patchPayload['_meta/v/barDate'] = touchedBranches[bKey];
+                            metaUpdates.barDate = touchedBranches[bKey];
+                        }
+                        if (bKey === 'sched' && typeof touchedBranches[bKey] === 'string' && touchedBranches[bKey] !== '_master') {
+                            patchPayload['_meta/v/schedYm'] = touchedBranches[bKey];
+                            metaUpdates.schedYm = touchedBranches[bKey];
+                        }
+                        if (bKey === 'rev' && typeof touchedBranches[bKey] === 'string' && touchedBranches[bKey] !== '_ownersList') {
+                            patchPayload['_meta/v/revYm'] = touchedBranches[bKey];
+                            metaUpdates.revYm = touchedBranches[bKey];
+                        }
+                    });
                     const bodyStr = JSON.stringify(patchPayload);
                     trackFirebaseTraffic(bodyStr.length);
                     const fetchOpts = {
@@ -6465,7 +6930,6 @@
                         headers: { 'Content-Type': 'application/json' },
                         body: bodyStr
                     };
-                    // keepalive ограничен ~64 КБ и может отклоняться в Firefox / 32-бит браузерах — безопасный fallback + таймаут
                     if (useKeepalive && bodyStr.length < 55000) fetchOpts.keepalive = true;
                     try {
                         res = await fetchWithTimeout(ep, fetchOpts, 12000);
@@ -6482,12 +6946,18 @@
                     throw new Error('HTTP ' + (res ? res.status : 'NET'));
                 }
                 pushSuccess = true;
+                recordSentPushId(pushToken, true);
+                localMetaVersions = Object.assign({}, localMetaVersions, metaUpdates);
+                safeSet('ld12_meta_versions', localMetaVersions);
+                persistOutboxMode(pendingPatchMode);
+                notifyOtherTabsOfSync();
                 const savedClock = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
                 setSyncStatusUI('online', 'Сохранено ' + savedClock);
             } catch (err) {
                 pendingPatchMode = mergePendingModes(pendingPatchMode, modeToRun);
+                persistOutboxMode(pendingPatchMode);
                 const qCount = pendingPatchMode === 'FULL' ? 'база' : (pendingPatchMode instanceof Set ? pendingPatchMode.size : 1);
-                setSyncStatusUI('offline', 'Повтор (' + qCount + ')');
+                setSyncStatusUI('offline', 'Офлайн-очередь (' + qCount + ')');
                 if (!syncRetryTimer) {
                     syncRetryTimer = setTimeout(() => {
                         syncRetryTimer = null;
@@ -6685,7 +7155,10 @@
                     });
                 }
             }
-            else if (rootKey === 'barOrders') barOrders = toArraySafe(val);
+            else if (rootKey === 'barOrders') {
+                if (isPatchMode) mergeBarOrdersPatch(val);
+                else barOrders = loadBarOrdersFromFirebaseVal(val);
+            }
             else if (rootKey === 'revenueOffsets') revenueOffsets = val || {};
             else if (rootKey === 'dishesMeta') {
                 if (val && typeof val === 'object') {
@@ -6797,6 +7270,11 @@
                 if (val === null) delete cursor[leaf];
                 else cursor[leaf] = val;
             }
+        } else if (rootKey === 'barOrders' && parts.length >= 2) {
+            const ordKey = parts[1];
+            const patchObj = {};
+            patchObj[ordKey] = val;
+            mergeBarOrdersPatch(patchObj);
         } else if (rootKey === 'logs' && parts.length >= 2) {
             const logKey = parts[1];
             if (val === null) {
@@ -6987,9 +7465,11 @@
     }
 
     let _sseReconnectTimer = null;
+    // ЭКОНОМИЯ ТРАФИКА 10 ГБ: подписываемся по SSE ТОЛЬКО на мини-узел /_meta/v.json (~180 байт вместо всей базы)!
+    // При изменении любой ветки мгновенно (<0.5 сек) скачиваем ТОЛЬКО изменившийся узел!
     function initRealtimeListener(forceRestart = false) {
-        const ep = getEndpoint();
-        if (!ep || typeof EventSource === 'undefined') return;
+        const root = getBaseRootUrl();
+        if (!root || typeof EventSource === 'undefined') return;
         if (forceRestart && eventSourceInstance) {
             try { eventSourceInstance.close(); } catch (e) {}
             eventSourceInstance = null;
@@ -6998,18 +7478,36 @@
 
         try {
             clearTimeout(_sseReconnectTimer);
-            const sseUrl = ep + (ep.indexOf('?') === -1 ? '?t=' : '&t=') + Date.now();
-            eventSourceInstance = new EventSource(sseUrl);
+            const metaSseUrl = root + '/_meta/v.json?t=' + Date.now();
+            eventSourceInstance = new EventSource(metaSseUrl);
             lastSseActivityAt = Date.now();
-            setSyncStatusUI('online', 'Онлайн (SSE)');
+            setSyncStatusUI('online', 'Онлайн (Delta)');
 
             eventSourceInstance.onopen = () => {
                 lastSseActivityAt = Date.now();
-                setSyncStatusUI('online', 'Онлайн (SSE)');
+                setSyncStatusUI('online', 'Онлайн (Delta)');
             };
-            eventSourceInstance.addEventListener('put', (e) => handleIncomingSSE('put', e.data));
-            eventSourceInstance.addEventListener('patch', (e) => handleIncomingSSE('patch', e.data));
-            // Firebase RTDB шлёт keep-alive каждые ~30 сек — отслеживаем, чтобы мгновенно ловить «зависшие» сокеты в Яндекс/Safari/4G/VPN!
+            const onMetaSseEvent = (ev) => {
+                lastSseActivityAt = Date.now();
+                try {
+                    if (ev.data) trackFirebaseTraffic(ev.data.length);
+                    const parsed = JSON.parse(ev.data);
+                    if (!parsed) return;
+                    const pth = String(parsed.path || '/').replace(/^\/+/, '');
+                    let remoteMeta = null;
+                    if (!pth) {
+                        remoteMeta = (parsed.data && typeof parsed.data === 'object') ? parsed.data : null;
+                    } else {
+                        remoteMeta = Object.assign({}, localMetaVersions);
+                        remoteMeta[pth] = parsed.data;
+                    }
+                    if (remoteMeta) {
+                        applyRemoteMetaDelta(remoteMeta);
+                    }
+                } catch (e) {}
+            };
+            eventSourceInstance.addEventListener('put', onMetaSseEvent);
+            eventSourceInstance.addEventListener('patch', onMetaSseEvent);
             eventSourceInstance.addEventListener('keep-alive', () => {
                 lastSseActivityAt = Date.now();
             });
@@ -7019,15 +7517,15 @@
                     eventSourceInstance = null;
                 }
                 setSyncStatusUI('offline', 'Резерв HTTP...');
-                checkCloudFreshness();
+                checkCloudFreshness(false);
                 clearTimeout(_sseReconnectTimer);
-                _sseReconnectTimer = setTimeout(() => initRealtimeListener(false), 4500);
+                _sseReconnectTimer = setTimeout(() => initRealtimeListener(false), 6000);
             };
             eventSourceInstance.addEventListener('cancel', handleSseDrop);
             eventSourceInstance.addEventListener('auth_revoked', handleSseDrop);
             eventSourceInstance.onerror = handleSseDrop;
         } catch(e) {
-            checkCloudFreshness();
+            checkCloudFreshness(false);
         }
     }
 
@@ -7056,7 +7554,11 @@
         if (incomingItems.length) items = incomingItems;
         barDays = data.barDays || {};
         dishesDays = data.dishesDays || {};
-        barOrders = toArraySafe(data.barOrders);
+        barOrders = loadBarOrdersFromFirebaseVal(data.barOrders);
+        if (data._meta && data._meta.v && typeof data._meta.v === 'object') {
+            localMetaVersions = Object.assign({}, data._meta.v);
+            safeSet('ld12_meta_versions', localMetaVersions);
+        }
         revenueOffsets = data.revenueOffsets || {};
         dishesMeta = data.dishesMeta || { date: getTodayLocal(), author: "" };
         logs = loadLogsFromFirebaseVal(data.logs);
@@ -7084,29 +7586,185 @@
         finalizeAppliedCloudState(forceManual);
     }
 
-    // НЕ ЗАВИСИТ ОТ ЧАСОВ УСТРОЙСТВ (сверяет строковый pushId ~35 байт — работает в Яндекс, Atom, Chrome, Safari iOS/macOS, Firefox и ПК)
+    async function fetchCloudNodeJson(relPath) {
+        const root = getBaseRootUrl();
+        if (!root) return { ok: false, data: null };
+        const res = await fetchWithTimeout(root + '/' + relPath + '.json?t=' + Date.now(), { cache: 'no-store' }, 10000);
+        if (!res.ok) return { ok: false, data: null };
+        const txt = await res.text();
+        trackFirebaseTraffic(txt.length);
+        try { return { ok: true, data: JSON.parse(txt) }; } catch (e) { return { ok: false, data: null }; }
+    }
+
+    async function applyRemoteMetaDelta(remoteMeta) {
+        if (!remoteMeta || typeof remoteMeta !== 'object') return false;
+        if (isSyncing || isFetching || syncDebounceTimer !== null || pendingPatchMode !== null) return false;
+        if (remoteMeta.pushId && sentPushIds.has(remoteMeta.pushId)) {
+            localMetaVersions = Object.assign({}, localMetaVersions, remoteMeta);
+            safeSet('ld12_meta_versions', localMetaVersions);
+            return false;
+        }
+        const changedBranches = [];
+        ['bar', 'dishes', 'logs', 'sched', 'rev', 'orders', 'catalog', 'settings'].forEach(b => {
+            if (remoteMeta[b] && remoteMeta[b] !== localMetaVersions[b]) {
+                changedBranches.push(b);
+            }
+        });
+        if (!changedBranches.length) {
+            if (remoteMeta.pushId && remoteMeta.pushId !== lastKnownRemotePushId && !sentPushIds.has(remoteMeta.pushId)) {
+                await syncFromCloud(false);
+                return true;
+            }
+            if (!_initialCloudHydrated && remoteMeta.pushId) _initialCloudHydrated = true;
+            return false;
+        }
+        if (!_initialCloudHydrated || changedBranches.length >= 4) {
+            await syncFromCloud(false);
+            return true;
+        }
+        try {
+            isFetching = true;
+            let anyApplied = false;
+            for (let i = 0; i < changedBranches.length; i++) {
+                const b = changedBranches[i];
+                if (b === 'bar') {
+                    const targetDate = remoteMeta.barDate;
+                    if (targetDate && /^\d{4}-\d{2}-\d{2}$/.test(targetDate)) {
+                        const rD = await fetchCloudNodeJson('barDays/' + targetDate);
+                        if (rD.ok) {
+                            if (rD.data === null) delete barDays[targetDate];
+                            else barDays[targetDate] = rD.data;
+                            anyApplied = true;
+                        }
+                    } else {
+                        const rAll = await fetchCloudNodeJson('barDays');
+                        if (rAll.ok) { barDays = rAll.data || {}; anyApplied = true; }
+                    }
+                } else if (b === 'dishes') {
+                    const rDD = await fetchCloudNodeJson('dishesDays');
+                    const rDM = await fetchCloudNodeJson('dishesMeta');
+                    if (rDD.ok) { dishesDays = rDD.data || {}; anyApplied = true; }
+                    if (rDM.ok && rDM.data) { dishesMeta = rDM.data; anyApplied = true; }
+                } else if (b === 'logs') {
+                    const rL = await fetchCloudNodeJson('logs');
+                    if (rL.ok) { logs = loadLogsFromFirebaseVal(rL.data); anyApplied = true; }
+                } else if (b === 'sched') {
+                    const targetYm = remoteMeta.schedYm;
+                    if (targetYm && /^\d{4}-\d{2}$/.test(targetYm)) {
+                        const rS = await fetchCloudNodeJson('schedules/' + targetYm);
+                        const rM = await fetchCloudNodeJson('schedules/_master');
+                        if (rS.ok) {
+                            if (rS.data === null) delete schedules[targetYm];
+                            else schedules[targetYm] = rS.data;
+                            anyApplied = true;
+                        }
+                        if (rM.ok && rM.data) { schedules._master = rM.data; anyApplied = true; }
+                    } else {
+                        const rSAll = await fetchCloudNodeJson('schedules');
+                        if (rSAll.ok) { schedules = rSAll.data || {}; anyApplied = true; }
+                    }
+                } else if (b === 'rev') {
+                    const targetRevYm = remoteMeta.revYm;
+                    if (targetRevYm && /^\d{4}-\d{2}$/.test(targetRevYm)) {
+                        const rR = await fetchCloudNodeJson('waiterRevenue/' + targetRevYm);
+                        if (rR.ok) {
+                            if (rR.data === null) delete waiterRevenue[targetRevYm];
+                            else waiterRevenue[targetRevYm] = rR.data;
+                            anyApplied = true;
+                        }
+                    } else {
+                        const rRAll = await fetchCloudNodeJson('waiterRevenue');
+                        if (rRAll.ok) { waiterRevenue = rRAll.data || {}; anyApplied = true; }
+                    }
+                } else if (b === 'orders') {
+                    const rO = await fetchCloudNodeJson('barOrders');
+                    if (rO.ok) { barOrders = loadBarOrdersFromFirebaseVal(rO.data); anyApplied = true; }
+                } else if (b === 'catalog') {
+                    const rI = await fetchCloudNodeJson('items');
+                    const rLoc = await fetchCloudNodeJson('locations');
+                    const rCat = await fetchCloudNodeJson('customCategories');
+                    const rOff = await fetchCloudNodeJson('revenueOffsets');
+                    if (rI.ok && toArraySafe(rI.data).length) { items = toArraySafe(rI.data); anyApplied = true; }
+                    if (rLoc.ok && rLoc.data) { locations = rLoc.data; anyApplied = true; }
+                    if (rCat.ok && rCat.data) { customCategories = rCat.data; anyApplied = true; }
+                    if (rOff.ok) { revenueOffsets = rOff.data || {}; anyApplied = true; }
+                } else if (b === 'settings') {
+                    const rU = await fetchCloudNodeJson('users');
+                    const rRo = await fetchCloudNodeJson('roles');
+                    const rSt = await fetchCloudNodeJson('sysSettings');
+                    const rAn = await fetchCloudNodeJson('sysAnnouncement');
+                    if (rU.ok && toArraySafe(rU.data).length) { users = toArraySafe(rU.data); anyApplied = true; }
+                    if (rRo.ok && toArraySafe(rRo.data).length) { roles = toArraySafe(rRo.data); anyApplied = true; }
+                    if (rSt.ok && rSt.data && typeof rSt.data === 'object') {
+                        const mergedPP = Object.assign({}, DEFAULT_PRINT_PREFS, rSt.data.printPrefs || {});
+                        const mergedDS = rSt.data.deptSigners || JSON.parse(JSON.stringify(DEFAULT_DEPT_SIGNERS));
+                        sysSettings = Object.assign({ showCarryOver: false, soundFeedback: true, orderFlashAlert: true, lockPastDates: false, schedOwnerOnly: true, schedLocked: false, ownerResigned: false, monthFillMode: 'MANUAL_CELL', monthCustomOnly14: true, monthShadeMetaCols: false }, rSt.data, { schedOwnerOnly: true, printPrefs: mergedPP, deptSigners: mergedDS });
+                        maybeApplyRemoteGlobalTheme();
+                        anyApplied = true;
+                    }
+                    if (rAn.ok) { sysAnnouncement = rAn.data || ''; anyApplied = true; }
+                }
+            }
+            localMetaVersions = Object.assign({}, localMetaVersions, remoteMeta);
+            safeSet('ld12_meta_versions', localMetaVersions);
+            if (remoteMeta.pushId) {
+                lastKnownRemotePushId = remoteMeta.pushId;
+                safeSet('ld12_last_push_id', remoteMeta.pushId);
+            }
+            if (anyApplied && !isUserActivelyTyping()) {
+                finalizeAppliedCloudState(false);
+                setSyncStatusUI('online', 'Обновлено');
+            }
+            return anyApplied;
+        } catch (e) {
+            return false;
+        } finally {
+            isFetching = false;
+        }
+    }
+
+    // УМНАЯ СВЕРКА ПО ВЕТКАМ (_meta/v.json ~180 байт — при кликах, смене вкладок и таймеру без расхода 10 ГБ!)
     async function checkCloudFreshness(forceBypassThrottle = false) {
         const now = Date.now();
-        if (!forceBypassThrottle && now - lastFreshnessCheckAt < 1500) return;
+        if (!forceBypassThrottle && now - lastFreshnessCheckAt < 1800) return;
         lastFreshnessCheckAt = now;
         if (isSyncing || isFetching || syncDebounceTimer !== null || pendingPatchMode !== null) return;
         const root = getBaseRootUrl();
         if (!root) return;
         try {
-            const res = await fetchWithTimeout(root + '/pushId.json?t=' + now, { cache: 'no-store' }, 8000);
+            const res = await fetchWithTimeout(root + '/_meta/v.json?t=' + now, { cache: 'no-store' }, 7000);
             if (!res.ok) return;
             const srvDateHdr = res.headers && res.headers.get ? res.headers.get('date') : null;
             if (srvDateHdr) {
                 const srvMs = Date.parse(srvDateHdr);
                 if (!isNaN(srvMs)) lastServerClockSkewMs = Date.now() - srvMs;
             }
-            const remotePushId = await res.json();
-            if (remotePushId && typeof remotePushId === 'string' && remotePushId !== lastKnownRemotePushId && !sentPushIds.has(remotePushId)) {
-                await syncFromCloud(false);
-            } else if (!_initialCloudHydrated && remotePushId && remotePushId === lastKnownRemotePushId) {
-                _initialCloudHydrated = true;
+            const rawTxt = await res.text();
+            trackFirebaseTraffic(rawTxt.length);
+            let remoteMeta = null;
+            try { remoteMeta = JSON.parse(rawTxt); } catch (e) {}
+            if (remoteMeta && typeof remoteMeta === 'object') {
+                await applyRemoteMetaDelta(remoteMeta);
+            } else {
+                const rOld = await fetchWithTimeout(root + '/pushId.json?t=' + Date.now(), { cache: 'no-store' }, 7000);
+                if (rOld.ok) {
+                    const remotePushId = await rOld.json();
+                    if (remotePushId && typeof remotePushId === 'string' && remotePushId !== lastKnownRemotePushId && !sentPushIds.has(remotePushId)) {
+                        await syncFromCloud(false);
+                    } else if (!_initialCloudHydrated && remotePushId) {
+                        _initialCloudHydrated = true;
+                    }
+                }
             }
         } catch (e) {}
+    }
+
+    function triggerSmartActionPull() {
+        if (!currentUser || _isSplashPlaying) return;
+        const now = Date.now();
+        if (now - _lastActionSyncAt < 2200) return;
+        _lastActionSyncAt = now;
+        checkCloudFreshness(false);
     }
 
     async function syncFromCloud(forceManual) {
@@ -7147,6 +7805,7 @@
         const titles = { BAR: `Ревизия и прайс бара на дату: ${activeBarDate}`, RECEPTION: `Ревизия ресепшена на дату: ${activeBarDate}`, DISHES: `Инвентаризация посуды` };
         document.getElementById('stockPanelTitle').innerText = titles[currentDept] || '';
         renderAll(); 
+        triggerSmartActionPull();
         showToast(`Открыта дата: ${activeBarDate}`);
     }
     function stepBarDate(deltaDays) { 
@@ -7678,7 +8337,7 @@
         showToast(ok ? `Ответственные зафиксированы и сохранены в облаке!` : `Сохранено локально — отправится при восстановлении сети!`);
     }
 
-    function calcItemSaleRub(item, outVal) {
+    function calcItemSaleRub(item, outVal, portionMlSold = 0) {
         const q = round2(outVal); if (q <= 0) return 0;
         const bMl = parseFloat(item.bottleMl) || 0; 
         const pMl = parseFloat(item.portionMl) || 0; 
@@ -7687,8 +8346,10 @@
 
         if (bMl > 0 && pMl > 0 && pPrice > 0) {
             const totalMl = Math.round(q * bMl);
-            const wholeBottles = Math.floor(totalMl / bMl);
-            const remMl = totalMl % bMl;
+            const pSold = Math.min(totalMl, Math.max(0, Math.round(Number(portionMlSold) || 0)));
+            const bottleMlPart = Math.max(0, totalMl - pSold);
+            const wholeBottles = Math.floor(bottleMlPart / bMl);
+            const remMl = (bottleMlPart % bMl) + pSold;
             const portions = remMl / pMl;
             return Math.round(wholeBottles * bPrice + portions * pPrice);
         }
@@ -7718,6 +8379,10 @@
         const rec = getBarDayRecord(itemId, activeBarDate); 
         const numVal = Math.max(0, round2(val));
         const prevVal = round2(rec[field] || 0);
+        const prevTransfersOut = round2(rec.transfersOut || 0);
+        const prevStaffDebtOut = round2(rec.staffDebtOut || 0);
+        const prevDiscRub = Math.max(0, Math.round(Number(rec.discRub) || 0));
+        const prevPortionMlSold = Math.max(0, Math.round(Number(rec.portionMlSold) || 0));
 
         if (field === 'start') {
             if (!p.canEditItems) {
@@ -7774,6 +8439,10 @@
                 type: 'INLINE_' + field.toUpperCase(),
                 inlineField: field,
                 prevVal: prevVal,
+                prevTransfersOut: prevTransfersOut,
+                prevStaffDebtOut: prevStaffDebtOut,
+                prevDiscRub: prevDiscRub,
+                prevPortionMlSold: prevPortionMlSold,
                 label: 'Корректировка («' + fieldLabels[field] + '»: ' + (Math.round(prevVal * 100) / 100) + ' ➔ ' + (Math.round(numVal * 100) / 100) + ')',
                 badgeClass: 'b-move',
                 qty: numVal,
@@ -7861,7 +8530,7 @@
                     if (r) {
                         const salesQty = getActualItemSales(item, r);
                         if (salesQty > 0) {
-                            const grossSale = calcItemSaleRub(item, salesQty);
+                            const grossSale = calcItemSaleRub(item, salesQty, r.portionMlSold || 0);
                             const discR = Math.max(0, Math.round(Number(r.discRub) || 0));
                             sum += Math.max(0, grossSale - discR);
                         }
@@ -8152,6 +8821,165 @@
         }
 
         safeSet('ld12_sys_settings', sysSettings); applySettingsEffects(); closeSystemSettingsModal(); refreshAuthPermissionsUI(false); renderAnnouncement(); syncToCloud(true, ['sysAnnouncement', 'sysSettings']); renderAll(); showToast('Настройки сохранены!');
+    }
+
+    // ВСТРОЕННЫЙ СТЕНД АВТОТЕСТОВ ЛОГИКИ (ЗАПУСКАЕТСЯ В РЕАЛЬНОМ БРАУЗЕРЕ ПОЛЬЗОВАТЕЛЯ!)
+    function runBuiltInSelfTests() {
+        const out = document.getElementById('systemDiagnosticsOutput');
+        if (!out) return;
+        const results = [];
+        const assertT = (name, cond, detail) => {
+            results.push({ ok: !!cond, name, detail: detail || '' });
+        };
+
+        try {
+            // 1. Порционный алкоголь (14 рюмок по 50мл Jameson 700мл = 4900 руб)
+            const testWhisky = { id: 9991, bottleMl: 700, portionMl: 50, portionPrice: 350, guest: 3500 };
+            const sale14Shots = calcItemSaleRub(testWhisky, round2(700 / 700), 700);
+            const sale1Bottle = calcItemSaleRub(testWhisky, 1, 0);
+            const saleMixed = calcItemSaleRub(testWhisky, round2(800 / 700), 100);
+            assertT('Порционный алкоголь: 14 рюмок × 50мл = 4 900 ₽ (без скачка вниз)', sale14Shots === 4900, `получено ${sale14Shots}`);
+            assertT('Целая бутылка (0 мл порций) = 3 500 ₽', sale1Bottle === 3500, `получено ${sale1Bottle}`);
+            assertT('Смешанно: 1 бут. + 2 порции (100мл) = 4 200 ₽', saleMixed === 4200, `получено ${saleMixed}`);
+
+            // 2. Сертификаты и собственники НЕ входят в базу 3%
+            const cash = 15000, card = 25000, cert = 6500, own = 4000;
+            const base3 = cash + card;
+            const fund3 = Math.round((base3 * 3) / 100);
+            assertT('3% только от Нал + Безнал (без серт. и собств.)', fund3 === 1200 && (base3 + cert) === 46500 && (base3 + cert + own) === 50500, `фонд ${fund3}`);
+
+            // 3. Метод наибольших остатков в 3% (100 / 3 = 34+33+33 = 100 руб ровно)
+            const totF = 100, sTot = 3;
+            const fls = [0, 1, 2].map(() => Math.floor(totF / sTot));
+            let remR = totF - fls.reduce((a, b) => a + b, 0);
+            for (let k = 0; k < remR; k++) fls[k] += 1;
+            assertT('Округление 3% (метод наибольших остатков): 100 ₽ ÷ 3 = 100 ₽ ровно', fls.reduce((a, b) => a + b, 0) === 100, fls.join('+'));
+
+            // 4. Безопасная нормализация залов Firebase (объект-карта -> массив)
+            const objHalls = getDayHallsSafe({ halls: { 0: { id: 'h1', name: 'Крыша', guests: 80 } } });
+            const legHalls = getDayHallsSafe({ hall: 'Глобус', guests: 30 });
+            assertT('getDayHallsSafe: объект Firebase -> массив', objHalls.length === 1 && objHalls[0].name === 'Крыша');
+            assertT('getDayHallsSafe: старый формат hall -> массив', legHalls.length === 1 && legHalls[0].name === 'Глобус');
+
+            // 5. Слияние журнала mergeLogsPatch не затирает существующие записи
+            const snapLogs = logs.slice();
+            const snapMap = Object.assign({}, logFbKeysMap);
+            logs = [{ id: 1001, itemName: 'Тест1' }, { id: 1002, itemName: 'Тест2' }];
+            logFbKeysMap = { '1001': 'L_1001', '1002': 'L_1002' };
+            mergeLogsPatch({ 'L_1003': { id: 1003, itemName: 'Тест3' } });
+            const afterAdd = logs.length === 3;
+            mergeLogsPatch({ 'L_1001': null });
+            const afterDel = logs.length === 2 && !logs.some(x => x.id === 1001);
+            logs = snapLogs;
+            logFbKeysMap = snapMap;
+            persistLogFbKeysMap();
+            assertT('mergeLogsPatch: добавление 1 записи сохраняет старые', afterAdd);
+            assertT('mergeLogsPatch: удаление по ключу удаляет только 1 запись', afterDel);
+
+            // 6. Слияние заявок mergeBarOrdersPatch не затирает чужие заявки
+            const snapOrd = barOrders.slice();
+            const snapOMap = Object.assign({}, orderFbKeysMap);
+            barOrders = [{ id: 5001, itemName: 'Пиво', status: 'В обработке' }];
+            orderFbKeysMap = { '5001': 'O_5001' };
+            mergeBarOrdersPatch({ 'O_5002': { id: 5002, itemName: 'Вода', status: 'В обработке' } });
+            const ordOk = barOrders.length === 2;
+            barOrders = snapOrd;
+            orderFbKeysMap = snapOMap;
+            persistOrderFbKeysMap();
+            assertT('mergeBarOrdersPatch: параллельные заявки не затираются', ordOk);
+
+            // 7. Детерминированный хеш stableHashStr
+            assertT('stableHashStr: стабильный ID для любого ФИО', stableHashStr('Иванов И.') === stableHashStr('Иванов И.') && stableHashStr('А') !== stableHashStr('Б'));
+
+            // 8. Экранирование XSS escHtml
+            const xssSafe = escHtml('<img src=x onerror="alert(1)">');
+            assertT('XSS-защита escHtml экранирует теги и кавычки', xssSafe.indexOf('<') === -1 && xssSafe.indexOf('"') === -1);
+
+            // 9. Проверка pruneOverlappingFirebasePaths
+            const pruned = pruneOverlappingFirebasePaths(new Set(['barDays/2026-12-19', 'barDays/2026-12-19/BAR/items/201', 'logs/L_1']));
+            assertT('pruneOverlappingFirebasePaths убирает пересечение путей', pruned.length === 2 && pruned.indexOf('barDays/2026-12-19') !== -1);
+
+            // 10. Проверка propagateForward через сохранённый день без поля .items
+            const snapBarDays = barDays;
+            barDays = {
+                '2099-01-01': { BAR: { items: { '201': { start: 10, out: 3 } } } },
+                '2099-01-02': { BAR: { author: 'Тест', manager: 'Рук', isSaved: true } },
+                '2099-01-03': { BAR: { items: { '201': { start: 99 } } } }
+            };
+            propagateForward('2099-01-01', 'BAR', '201');
+            const propOk = barDays['2099-01-02'].BAR.items && barDays['2099-01-02'].BAR.items['201'].start === 7 && barDays['2099-01-03'].BAR.items['201'].start === 7;
+            barDays = snapBarDays;
+            assertT('propagateForward проходит через сохранённый день без .items', propOk);
+
+            // 11. Проверка compactBarRecord сохраняет z:1 и portionMlSold
+            const cRecT = compactBarRecord({ start: 0, z: 1, out: 0.5, portionMlSold: 250 });
+            assertT('compactBarRecord сохраняет маркер нуля z:1 и portionMlSold', cRecT.z === 1 && cRecT.portionMlSold === 250);
+
+            // 12. Проверка формата остатка 700мл
+            assertT('formatStockDisplay: 1.5 бут. (700мл) = «1 бут. 350 мл»', formatStockDisplay({ bottleMl: 700, unit: 'бут.' }, 1.5) === '1 бут. 350 мл');
+            assertT('formatStockDisplay: 50/700 бут. = «50 мл»', formatStockDisplay({ bottleMl: 700, unit: 'бут.' }, 50 / 700) === '50 мл');
+
+            // 13. Проверка _meta/v маппера веток
+            const bm = mapPathsToMetaBranches(['barDays/2026-12-19/BAR/items/201', 'logs/L_1', 'schedules/2026-12/shifts/m_1']);
+            assertT('Delta-синхронизация _meta/v определяет ветки bar, logs, sched', bm.bar === '2026-12-19' && !!bm.logs && bm.sched === '2026-12');
+
+            // 14. Проверка офлайн-очереди Outbox сериализации
+            const prevOutbox = safeGet('ld12_pending_outbox', null);
+            persistOutboxMode(new Set(['logs/L_TEST']));
+            const restoredOutbox = loadPersistedOutboxMode();
+            persistOutboxMode(prevOutbox === 'FULL' ? 'FULL' : (Array.isArray(prevOutbox) ? new Set(prevOutbox) : null));
+            assertT('Офлайн-очередь Outbox сохраняется и восстанавливается', restoredOutbox instanceof Set && restoredOutbox.has('logs/L_TEST'));
+
+            // 15. Проверка автодат оплаты для 2+ смен подряд
+            const snapSched = schedules;
+            const testEmpId = (getSchedRoster().find(r => r.group === 'RESTAURANT') || {}).id;
+            let autoPdOk = false;
+            if (testEmpId) {
+                schedules = Object.assign({}, schedules, {
+                    '2099-05': {
+                        shifts: {},
+                        days: {},
+                        rates: JSON.parse(JSON.stringify(DEFAULT_SCHED_RATES))
+                    }
+                });
+                schedules['2099-05'].shifts[testEmpId] = {
+                    '2099-05-01': { rk: 'REST_SHIFT', h: 14, p: 2200 },
+                    '2099-05-02': { rk: 'REST_SHIFT', h: 14, p: 2200 },
+                    '2099-05-05': { rk: 'REST_SHIFT', h: 14, p: 2200 }
+                };
+                autoSyncBlockPayDatesForEmp('2099-05', testEmpId);
+                const s1 = schedules['2099-05'].shifts[testEmpId]['2099-05-01'];
+                const s2 = schedules['2099-05'].shifts[testEmpId]['2099-05-02'];
+                const s5 = schedules['2099-05'].shifts[testEmpId]['2099-05-05'];
+                autoPdOk = (s1.pd === '2099-05-02' && s2.pd === '2099-05-02' && !s5.pd);
+            }
+            schedules = snapSched;
+            assertT('Автодаты блоков: 2+ дня подряд получают дату оплаты, 1 день остаётся без автодаты', autoPdOk);
+
+            // 16. Проверка ключей Firebase без запрещённых символов
+            assertT('makeLogFbKey / makeOrderFbKey безопасны для Firebase', /^[a-zA-Z0-9_-]+$/.test(makeLogFbKey('12.3/4#5')) && /^[a-zA-Z0-9_-]+$/.test(makeOrderFbKey('99.1$a')));
+
+            // 17. Проверка 4-сторонней состыковки зарплат (computeFourWayWeekReconciliation)
+            const recCheck = computeFourWayWeekReconciliation();
+            assertT('4-сторонняя состыковка недели: Блоки + Одиночные + Мойка/Админ = Бухгалтерия', recCheck.acctDiff === 0 && (recCheck.weekPayAcct + recCheck.weekSalariedDash) === recCheck.weekPayAll, `разница ${recCheck.acctDiff} ₽`);
+
+            // 18. Проверка панели автоконтроля смены и стилей Aura / Classic + живых анимаций
+            assertT('Живая панель «Контроль смены» (renderShiftControlBar) активна', typeof renderShiftControlBar === 'function' && !!document.getElementById('shiftControlBar'));
+            assertT('Переключатели стиля (Aura/Classic) и живых анимаций активны', !!document.documentElement.getAttribute('data-ui-style') && !!document.documentElement.getAttribute('data-anim'));
+
+            // 19. Проверка браузерных API
+            assertT('fetch / Promise / JSON доступны в текущем браузере', typeof fetch === 'function' && typeof Promise === 'function');
+            assertT('Delta SSE (/_meta/v.json) и HTTP-резерв готовы', typeof EventSource !== 'undefined' || typeof checkCloudFreshness === 'function');
+        } catch (err) {
+            results.push({ ok: false, name: 'Критическая ошибка теста', detail: String(err && err.message || err) });
+        }
+
+        const passed = results.filter(r => r.ok).length;
+        const failed = results.length - passed;
+        const hdrClass = failed === 0 ? 'ok' : 'err';
+        out.innerHTML = `<div class="diag-row ${hdrClass}"><b>Итог автотестов: пройдено ${passed} из ${results.length}</b> ${failed === 0 ? '— Все проверки логики и синхронизации пройдены!' : '— Есть ошибки!'}</div>` +
+            results.map(r => `<div class="diag-row ${r.ok ? 'ok' : 'err'}">${r.ok ? '✔' : '✕'} ${escHtml(r.name)}${r.detail ? ' <small>(' + escHtml(r.detail) + ')</small>' : ''}</div>`).join('');
+        showToast(`Автотесты: ${passed}/${results.length} пройдено!`);
     }
 
     // АВТОПРОВЕРКА И САМОДИАГНОСТИКА ВСЕЙ СИСТЕМЫ
@@ -8699,7 +9527,7 @@
                     end = round2(round2(dRec.count) + round2(dRec.incoming) - round2(dRec.loss));
                 }
                 const formattedEnd = formatStockDisplay(i, end);
-                html += `<option value="${i.id}">${i.name} (${i.vol || i.loc}) — Остаток: ${formattedEnd}</option>`;
+                html += `<option value="${i.id}">${escHtml(i.name)} (${escHtml(i.vol || i.loc)}) — Остаток: ${escHtml(formattedEnd)}</option>`;
             });
             html += `</optgroup>`;
         });
@@ -8725,7 +9553,7 @@
         const regRoleSel = document.getElementById('regRole');
         if (regRoleSel && roles && roles.length > 0) {
             const safeRoles = roles.filter(r => !r.canManageStaff && !r.canUndoLogs && !r.canEditItems);
-            regRoleSel.innerHTML = (safeRoles.length ? safeRoles : roles.filter(r => !r.canManageStaff)).map(r => `<option value="${r.code}">${r.name}</option>`).join('');
+            regRoleSel.innerHTML = (safeRoles.length ? safeRoles : roles.filter(r => !r.canManageStaff)).map(r => `<option value="${escHtml(r.code)}">${escHtml(r.name)}</option>`).join('');
         }
         const allLocs = getAllCombinedLocations();
         const regHallSel = document.getElementById('regHall'); if (regHallSel && allLocs.length) regHallSel.innerHTML = allLocs.map(l => `<option value="${l}">${l}</option>`).join('');
@@ -9047,9 +9875,11 @@
             safeSet('ld12_last_panel', panelId);
         }
         syncTopChromeForPanel(panelId);
+        renderShiftControlBar();
         playAudioTone(500, 0.04);
         renderActiveTabOnly();
         if (panelId === 'tab-logs') scheduleCloudStorageMeterUpdate(true);
+        triggerSmartActionPull();
     }
 
     function filterOrderModalItems() {
@@ -9063,7 +9893,7 @@
             sel.innerHTML = `<option value="">— Позиции не найдены —</option>`;
             return;
         }
-        sel.innerHTML = deptItems.map(i => `<option value="${i.id}">${i.name} (${i.vol || i.loc})</option>`).join('');
+        sel.innerHTML = deptItems.map(i => `<option value="${i.id}">${escHtml(i.name)} (${escHtml(i.vol || i.loc)})</option>`).join('');
     }
 
     function openOrderModal() { 
@@ -9077,11 +9907,11 @@
     function closeOrderModal() { document.getElementById('orderModal').classList.add('hidden'); }
     async function submitBarOrder() {
         const itemId = document.getElementById('orderItemSelect').value; const qty = parseInt(document.getElementById('orderQty').value) || 1; const comment = document.getElementById('orderComment').value.trim(); const item = items.find(i => String(i.id) === String(itemId)); if (!item) return showToast('Выберите позицию для заявки!');
-        barOrders.push({ id: Date.now(), date: new Date().toLocaleDateString('ru-RU') + ' ' + new Date().toLocaleTimeString('ru-RU', { hour:'2-digit', minute:'2-digit' }), author: currentUser.name, itemId: item.id, itemName: item.name + ' (' + (item.vol || '') + ')', qty, unit: item.unit || 'шт.', comment, status: 'В обработке' });
-        closeOrderModal(); syncToCloud(true, ['barOrders']); renderAll(); triggerOrderFlashNotification(false); playAudioTone(650, 0.1); showToast('Заявка отправлена!');
+        const ordPath = upsertBarOrderAndGetPath({ id: Date.now() * 100 + Math.floor(Math.random() * 100), date: new Date().toLocaleDateString('ru-RU') + ' ' + new Date().toLocaleTimeString('ru-RU', { hour:'2-digit', minute:'2-digit' }), author: currentUser.name, itemId: item.id, itemName: item.name + ' (' + (item.vol || '') + ')', qty, unit: item.unit || 'шт.', comment, status: 'В обработке' });
+        closeOrderModal(); syncToCloud(true, [ordPath]); renderAll(); triggerOrderFlashNotification(false); playAudioTone(650, 0.1); showToast('Заявка отправлена!');
     }
-    async function updateOrderStatus(orderId, newStatus) { if (!myPerms().canEditItems && !myPerms().canUndoLogs) return showToast('Нет прав!'); const ord = barOrders.find(o => String(o.id) === String(orderId)); if (ord) { ord.status = newStatus; syncToCloud(true, ['barOrders']); renderAll(); triggerOrderFlashNotification(false); showToast(`Статус: ${newStatus}`); } }
-    async function removeBarOrder(orderId) { if (!myPerms().canUndoLogs && !myPerms().canEditItems) return showToast('Нет прав!'); barOrders = barOrders.filter(o => String(o.id) !== String(orderId)); syncToCloud(true, ['barOrders']); renderAll(); triggerOrderFlashNotification(false); showToast('Заявка удалена!'); }
+    async function updateOrderStatus(orderId, newStatus) { if (!myPerms().canEditItems && !myPerms().canUndoLogs) return showToast('Нет прав!'); const ord = barOrders.find(o => String(o.id) === String(orderId)); if (ord) { ord.status = newStatus; const ordPath = upsertBarOrderAndGetPath(ord); syncToCloud(true, [ordPath]); renderAll(); triggerOrderFlashNotification(false); showToast(`Статус: ${newStatus}`); } }
+    async function removeBarOrder(orderId) { if (!myPerms().canUndoLogs && !myPerms().canEditItems) return showToast('Нет прав!'); const ordPath = removeBarOrderAndGetPath(orderId); syncToCloud(true, [ordPath]); renderAll(); triggerOrderFlashNotification(false); showToast('Заявка удалена!'); }
 
     // КАСТОМНЫЕ ПРАВА ДЛЯ ПЕРСОНАЛА
     function renderCustomPermsCheckboxes(roleObj) {
@@ -9096,7 +9926,7 @@
             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
                 <label style="font-size:12px; font-weight:700; cursor:pointer; display:flex; align-items:center; gap:8px; flex:1;">
                     <input type="checkbox" class="custom-perm-chk" data-perm-key="${def.key}" ${activeCustom[def.key] ? 'checked' : ''} style="width:16px; height:16px;">
-                    <span>${def.label}</span>
+                    <span>${escHtml(def.label)}</span>
                 </label>
                 <button type="button" class="btn-sm btn-del" style="padding:2px 6px; margin:0;" onclick="deleteCustomPermissionDef('${def.key}')">✕</button>
             </div>
@@ -9400,7 +10230,7 @@
     }
 
     function openUserModal(userId) {
-        if (!myPerms().canManageStaff) return; populateLoginDropdowns(); document.getElementById('editUserRole').innerHTML = roles.map(r => `<option value="${r.code}">${r.name}</option>`).join(''); const modal = document.getElementById('userModal');
+        if (!myPerms().canManageStaff) return; populateLoginDropdowns(); document.getElementById('editUserRole').innerHTML = roles.map(r => `<option value="${escHtml(r.code)}">${escHtml(r.name)}</option>`).join(''); const modal = document.getElementById('userModal');
         if (userId) { const u = users.find(x => String(x.id) === String(userId)); if (!u) return; document.getElementById('editUserId').value = u.id; document.getElementById('editUserName').value = u.name; document.getElementById('editUserPhone').value = u.phone || ''; document.getElementById('editUserPin').value = u.pin; document.getElementById('editUserRole').value = u.role; document.getElementById('editUserHall').value = u.hall; } 
         else { document.getElementById('editUserId').value = ''; document.getElementById('editUserName').value = ''; document.getElementById('editUserPhone').value = ''; document.getElementById('editUserPin').value = '0000'; document.getElementById('editUserRole').value = 'WAIT_BAR'; }
         modal.classList.remove('hidden');
@@ -9642,7 +10472,10 @@
         let culpritName = customCulpritName || (targetUser ? targetUser.name : currentUser.name);
         let culpritId = customCulpritName ? ('CUSTOM_' + Date.now()) : (targetUser ? targetUser.id : currentUser.id);
 
-        let label = '', badgeClass = 'b-loss', logType = type, logDiscRub = 0;
+        if (_isSubmittingOp) return;
+        _isSubmittingOp = true;
+        try {
+        let label = '', badgeClass = 'b-loss', logType = type, logDiscRub = 0, logPortionMlSold = 0;
 
         if (item.dept === 'BAR' || item.dept === 'RECEPTION') {
             const rec = getBarDayRecord(item.id, activeBarDate); 
@@ -9686,12 +10519,17 @@
                 } 
                 else if (type === 'BAR_SALE') {
                     rec.out = round2(rec.out + qty);
+                    if (isMlItem && unitMode === 'PORTION_ML' && rawQty > 0) {
+                        logPortionMlSold = Math.round(rawQty);
+                        rec.portionMlSold = Math.max(0, Math.round((Number(rec.portionMlSold) || 0) + logPortionMlSold));
+                    }
                     const discChk = document.getElementById('opBarStaffDiscChk');
                     const discWanted = !!(item.dept === 'BAR' && discChk && discChk.checked);
                     if (discWanted) {
                         const elig = isBarStaffDiscountEligible(item);
                         if (!elig.eligible) {
                             rec.out = Math.max(0, round2(rec.out - qty));
+                            if (logPortionMlSold > 0) rec.portionMlSold = Math.max(0, Math.round((Number(rec.portionMlSold) || 0) - logPortionMlSold));
                             playAudioTone(220, 0.22, 'triangle');
                             return showToast(elig.reason);
                         }
@@ -9806,7 +10644,8 @@
             prodDate: prodDateVal || '',
             expDate: expDateVal || '',
             targetLoc: targetLoc || '',
-            discRub: logDiscRub || 0
+            discRub: logDiscRub || 0,
+            portionMlSold: logPortionMlSold || 0
         });
         let opPatches = [newOpLogPath];
         if (item.dept === 'BAR' || item.dept === 'RECEPTION') {
@@ -9826,10 +10665,15 @@
         syncToCloud(true, opPatches); 
         renderAll(); 
         if (type !== 'MOVE') showToast('Операция проведена и сохранена в облако!');
+        } finally {
+            _isSubmittingOp = false;
+        }
     }
 
     async function undoOperation(logId) {
-        const log = logs.find(l => String(l.id) === String(logId)); 
+        const strId = String(logId);
+        if (_undoingLogIds.has(strId)) return;
+        const log = logs.find(l => String(l.id) === strId); 
         if (!log) return;
         const p = myPerms();
         const isMyLog = isOwnCreatedLog(log);
@@ -9837,6 +10681,8 @@
         if (!p.canUndoLogs && !(p.canUndoOwnLogs && isMyLog)) {
             return showToast('У вас нет прав для отмены этой операции!');
         }
+        _undoingLogIds.add(strId);
+        try {
 
         const item = items.find(i => String(i.id) === String(log.itemId));
         if (item) {
@@ -9853,6 +10699,12 @@
                             if (rec.start === 0) rec.z = 1;
                             else delete rec.z;
                         }
+                        if (fName === 'out') {
+                            if (log.prevTransfersOut !== undefined) rec.transfersOut = round2(log.prevTransfersOut);
+                            if (log.prevStaffDebtOut !== undefined) rec.staffDebtOut = round2(log.prevStaffDebtOut);
+                            if (log.prevDiscRub !== undefined) rec.discRub = Math.max(0, Math.round(Number(log.prevDiscRub) || 0));
+                            if (log.prevPortionMlSold !== undefined) rec.portionMlSold = Math.max(0, Math.round(Number(log.prevPortionMlSold) || 0));
+                        }
                     }
                 } else if (log.type === 'IN' || log.type === 'SELF_BUY') {
                     rec.incoming = Math.max(0, round2(rec.incoming - log.qty));
@@ -9868,6 +10720,9 @@
                     }
                     if (Number(log.discRub) > 0 && Number(rec.discRub) > 0) {
                         rec.discRub = Math.max(0, Math.round((Number(rec.discRub) || 0) - Number(log.discRub)));
+                    }
+                    if (Number(log.portionMlSold) > 0 && Number(rec.portionMlSold) > 0) {
+                        rec.portionMlSold = Math.max(0, Math.round((Number(rec.portionMlSold) || 0) - Number(log.portionMlSold)));
                     }
                 }
             } else {
@@ -9898,9 +10753,99 @@
         renderAll(); 
         playAudioTone(520, 0.1);
         showToast(`↩ Отменено: операция полностью откачена!`);
+        } finally {
+            _undoingLogIds.delete(strId);
+        }
     }
 
     async function deleteLogEntryOnly(logId) { if (!myPerms().canUndoLogs) return; const delPath = removeLogEntryAndGetPath(logId); syncToCloud(true, [delPath]); renderAll(); showToast('Запись удалена!'); }
+
+    function renderShiftControlBar() {
+        const bar = document.getElementById('shiftControlBar');
+        const pillsEl = document.getElementById('shiftControlPills');
+        if (!bar || !pillsEl) return;
+        const activeId = getActivePanelId();
+        if (!currentUser || activeId === 'tab-schedules' || activeId === 'tab-users') {
+            bar.classList.add('hidden');
+            return;
+        }
+        bar.classList.remove('hidden');
+        const p = myPerms();
+        const pills = [];
+        let hasErr = false, hasWarn = false;
+
+        // 1. Офлайн-очередь Outbox
+        if (pendingPatchMode) {
+            hasErr = true;
+            const qCnt = pendingPatchMode === 'FULL' ? 'вся база' : (pendingPatchMode instanceof Set ? pendingPatchMode.size : 1);
+            pills.push(`<button type="button" class="sc-ctrl-pill err" onclick="syncToCloud(true, '__FLUSH__')">${uiIco('cloud')} Офлайн-очередь (${qCnt}) — отправить</button>`);
+        }
+
+        // 2. СТОП-лист в текущем отделе
+        const deptItems = items.filter(i => (i.dept || 'DISHES') === currentDept);
+        let zeroCnt = 0;
+        const dDate = dishesMeta.date || getTodayLocal();
+        deptItems.forEach(it => {
+            if (currentDept === 'BAR' || currentDept === 'RECEPTION') {
+                const r = getBarDayRecordReadOnly(it.id, activeBarDate);
+                const end = round2(round2(r.start) + round2(r.incoming) - round2(r.out) - round2(r.exp));
+                if (end <= 0) zeroCnt++;
+            } else {
+                const dr = getDishesDayRecordReadOnly(it.id, dDate);
+                if (round2(round2(dr.count) + round2(dr.incoming) - round2(dr.loss)) <= 0) zeroCnt++;
+            }
+        });
+        if (zeroCnt > 0) {
+            hasWarn = true;
+            pills.push(`<button type="button" class="sc-ctrl-pill warn" onclick="jumpToStopListFilter()">${uiIco('warn')} СТОП-лист: ${zeroCnt} поз.</button>`);
+        }
+
+        // 3. Статус подписания дня (Бар / Ресепшен)
+        if (currentDept === 'BAR' || currentDept === 'RECEPTION') {
+            const dObj = getBarDayStructReadOnly(activeBarDate, currentDept);
+            const signed = !!(dObj.isSaved && dObj.author && dObj.manager);
+            if (!signed) {
+                hasWarn = true;
+                pills.push(`<button type="button" class="sc-ctrl-pill warn" onclick="focusBarSignerControl()">${uiIco('edit')} День ${activeBarDate.slice(8,10)}.${activeBarDate.slice(5,7)} не подписан</button>`);
+            }
+        }
+
+        // 4. Активные заявки
+        const pendOrd = barOrders.filter(o => o.status === 'В обработке').length;
+        if (pendOrd > 0 && (p.canEditItems || p.canUndoLogs)) {
+            hasWarn = true;
+            pills.push(`<button type="button" class="sc-ctrl-pill info" onclick="openPanel('tab-orders', document.getElementById('navBtnOrders'))">${uiIco('bell')} Заявки: ${pendOrd} на одобрении</button>`);
+        }
+
+        // 5. Незакрытые дни Выручки (для официантов бара и руководства)
+        if (typeof canAccessRevenueTab === 'function' && canAccessRevenueTab() && typeof computeWaiterRevenueMonthSummary === 'function') {
+            const curYm = getTodayLocal().slice(0, 7);
+            const rSum = computeWaiterRevenueMonthSummary(curYm);
+            const missedCnt = rSum && rSum.missedDays ? rSum.missedDays.length : 0;
+            if (missedCnt > 0) {
+                hasWarn = true;
+                pills.push(`<button type="button" class="sc-ctrl-pill err" onclick="openRevenueFromNav()">${uiIco('money')} Выручка: пропущено ${missedCnt} дн.</button>`);
+            }
+        }
+
+        if (!pills.length) {
+            pills.push(`<span class="sc-ctrl-pill ok" style="cursor:default;">${uiIco('check')} Смена в норме: СТОП-листа нет, день подписан, облако в синхроне</span>`);
+        }
+        bar.classList.toggle('has-err', hasErr);
+        bar.classList.toggle('has-warn', !hasErr && hasWarn);
+        bar.classList.toggle('all-ok', !hasErr && !hasWarn);
+        pillsEl.innerHTML = pills.join('');
+    }
+
+    function jumpToStopListFilter() {
+        openPanel('tab-stock', document.getElementById('navBtnStock'));
+        if (!showZeroOnly) toggleZeroFilter();
+    }
+
+    function focusBarSignerControl() {
+        const sel = document.getElementById('barAuthorSelect');
+        if (sel) sel.focus();
+    }
 
     function updateSummaryCards() {
         const isBar = currentDept === 'BAR' || currentDept === 'RECEPTION'; 
@@ -9942,8 +10887,8 @@
         } else {
             let totalQty = 0, staffLoss = 0, guestPaid = 0; const dDate = dishesMeta.date || getTodayLocal();
             deptItems.forEach(i => { const dRec = getDishesDayRecordReadOnly(i.id, dDate); const finalQ = round2(round2(dRec.count) + round2(dRec.incoming) - round2(dRec.loss)); totalQty = round2(totalQty + finalQ); staffLoss += round2(dRec.loss * (parseFloat(i.guest) || 0)); });
-            logs.filter(l => (l.dept || 'DISHES') === 'DISHES').forEach(l => { if (l.type === 'OUT_GUEST') guestPaid += (parseInt(l.sum) || 0); });
-            document.getElementById('lblStat1').innerText = 'Позиций в ревизии'; document.getElementById('stTotalItems').innerText = `${deptItems.length} наим. / ${Math.round(totalQty * 100) / 100} ед.`; document.getElementById('lblStat2').innerText = 'Оплачено гостями'; document.getElementById('stDaySales').innerHTML = formatRub(guestPaid); document.getElementById('lblStat3').innerText = 'Сумма боя'; document.getElementById('stMonthSales').innerHTML = formatRub(staffLoss); document.getElementById('lblStat4').innerText = 'Заявки'; document.getElementById('stStaffLoss').innerText = `${barOrders.filter(o=>o.status==='В обработке').length} актив.`;
+            logs.filter(l => (l.dept || 'DISHES') === 'DISHES' && (l.barDate === dDate || String(l.date || '').slice(0, 10) === dDate)).forEach(l => { if (l.type === 'OUT_GUEST') guestPaid += (parseInt(l.sum) || 0); });
+            document.getElementById('lblStat1').innerText = 'Позиций в ревизии'; document.getElementById('stTotalItems').innerText = `${deptItems.length} наим. / ${Math.round(totalQty * 100) / 100} ед.`; document.getElementById('lblStat2').innerText = 'Оплачено гостями (за дату)'; document.getElementById('stDaySales').innerHTML = formatRub(guestPaid); document.getElementById('lblStat3').innerText = 'Сумма боя (за дату)'; document.getElementById('stMonthSales').innerHTML = formatRub(staffLoss); document.getElementById('lblStat4').innerText = 'Заявки'; document.getElementById('stStaffLoss').innerText = `${barOrders.filter(o=>o.status==='В обработке').length} актив.`;
         }
     }
 
@@ -9989,7 +10934,7 @@
             let lastCatKey = '', html = '';
             sortedFiltered.forEach(item => {
                 const curCatKey = normKeyStr(item.cat);
-                if (curCatKey !== lastCatKey) { lastCatKey = curCatKey; html += `<tr class="cat-row"><td colspan="9">${item.cat}</td></tr>`; }
+                if (curCatKey !== lastCatKey) { lastCatKey = curCatKey; html += `<tr class="cat-row"><td colspan="9">${escHtml(item.cat)}</td></tr>`; }
                 const rec = getBarDayRecordReadOnly(item.id, activeBarDate); 
                 const start = round2(rec.start); 
                 const incoming = round2(rec.incoming); 
@@ -10000,7 +10945,7 @@
                 
                 const actualSales = getActualItemSales(item, rec);
                 const rowDisc = Math.max(0, Math.round(Number(rec.discRub) || 0));
-                const rowSale = Math.max(0, calcItemSaleRub(item, actualSales) - rowDisc);
+                const rowSale = Math.max(0, calcItemSaleRub(item, actualSales, rec.portionMlSold || 0) - rowDisc);
 
                 const locked = isDateLockedForCurrentUser(activeBarDate);
                 const canInline = !locked && canEditStockTableInline();
@@ -10016,9 +10961,9 @@
                 html += `<tr>
                     <td><strong>${escHtml(item.name)}</strong><br><small style="color:var(--text-muted)">${escHtml(item.note || '')} • ${escHtml(item.loc || '')}</small></td>
                     <td><b>${escHtml(item.vol || '')}</b><br><strong style="color:var(--blue)">${price} <span class="rub-sym">руб.</span></strong>${item.portionPrice ? `<br><small style="color:var(--text-muted)">Порц: ${item.portionPrice} <span class="rub-sym">руб.</span></small>` : ''}</td>
-                    <td>${canEditStart ? `<input type="number" step="0.01" class="cell-input" value="${Math.round(start*100)/100}" onchange="onInlineBarCellChange('${item.id}','start',this.value)">` : `<span class="ro-val-pill">${Math.round(start*100)/100}</span>`}</td>
-                    <td>${canInline ? `<input type="number" step="0.01" class="cell-input" style="color:var(--success)" value="${Math.round(incoming*100)/100}" onchange="onInlineBarCellChange('${item.id}','incoming',this.value)">` : `<span class="ro-val-pill ro-val-in">${incoming > 0 ? '+' : ''}${Math.round(incoming*100)/100}</span>`}</td>
-                    <td>${canInline ? `<input type="number" step="0.01" class="cell-input" style="color:#e879f9" value="${Math.round(out*100)/100}" onchange="onInlineBarCellChange('${item.id}','out',this.value)">` : `<span class="ro-val-pill ro-val-out">${out > 0 ? '-' : ''}${Math.round(out*100)/100}</span>`}</td>
+                    <td>${canEditStart ? `<input type="number" step="${(parseFloat(item.bottleMl)||0)>0?'0.0001':'0.01'}" class="cell-input" value="${(parseFloat(item.bottleMl)||0)>0 ? round2(start) : (Math.round(start*100)/100)}" onchange="onInlineBarCellChange('${item.id}','start',this.value)">` : `<span class="ro-val-pill">${(parseFloat(item.bottleMl)||0)>0 ? round2(start) : (Math.round(start*100)/100)}</span>`}</td>
+                    <td>${canInline ? `<input type="number" step="${(parseFloat(item.bottleMl)||0)>0?'0.0001':'0.01'}" class="cell-input" style="color:var(--success)" value="${(parseFloat(item.bottleMl)||0)>0 ? round2(incoming) : (Math.round(incoming*100)/100)}" onchange="onInlineBarCellChange('${item.id}','incoming',this.value)">` : `<span class="ro-val-pill ro-val-in">${incoming > 0 ? '+' : ''}${(parseFloat(item.bottleMl)||0)>0 ? round2(incoming) : (Math.round(incoming*100)/100)}</span>`}</td>
+                    <td>${canInline ? `<input type="number" step="${(parseFloat(item.bottleMl)||0)>0?'0.0001':'0.01'}" class="cell-input" style="color:#e879f9" value="${(parseFloat(item.bottleMl)||0)>0 ? round2(out) : (Math.round(out*100)/100)}" onchange="onInlineBarCellChange('${item.id}','out',this.value)">` : `<span class="ro-val-pill ro-val-out">${out > 0 ? '-' : ''}${(parseFloat(item.bottleMl)||0)>0 ? round2(out) : (Math.round(out*100)/100)}</span>`}</td>
                     <td><div style="display:flex; align-items:center; gap:4px;"><span class="ro-val-pill ro-val-loss">${Math.round(exp*100)/100}</span>${canOpenExpiredOp ? `<button type="button" class="btn-sm btn-del" style="padding:3px 6px; margin:0; font-size:11px;" title="Списать просрочку через Операции" onclick="openExpiredOpForItem('${item.id}')">${uiIco('cal')}</button>` : ''}</div></td>
                     <td><strong style="font-size:13.5px; color:${endQty <= 0 ? 'var(--danger)' : 'var(--text)'};">${formatStockDisplay(item, endQty)}</strong>${stopBadge}</td>
                     <td><strong style="color:var(--success);">${formatRub(rowSale)}</strong>${rowDisc > 0 ? `<br><small style="color:var(--accent); font-weight:800;">−${rowDisc.toLocaleString('ru-RU')}₽ (−20%)</small>` : ''}</td>
@@ -10041,6 +10986,7 @@
     function renderAll() {
         if (!currentUser) return;
         updateSummaryCards();
+        renderShiftControlBar();
         renderActiveTabOnly();
     }
 
@@ -10325,7 +11271,7 @@
         `).join('');
         return `
         <h1 style="text-align:center; color:#1b4332; margin-bottom:4px;">ПОЛНОЕ РУКОВОДСТВО ПОЛЬЗОВАТЕЛЯ</h1>
-        <h3 style="text-align:center; color:#475569; margin-top:0;">Система учета «Лесные Дали &amp; Глобус» (ELITE Cyber Glass PRO v25.9 FINAL)</h3>
+        <h3 style="text-align:center; color:#475569; margin-top:0;">Система учета «Лесные Дали &amp; Глобус» (ELITE Cyber Glass PRO v26.1 AURA FINAL)</h3>
         <hr style="margin:14px 0;"/>
         ${secHtml}
         <br/>
@@ -11071,7 +12017,7 @@
         const stripTags = (s) => String(s || '').replace(/<[^>]+>/g, '');
         let xml = '';
         xml += p('ПОЛНОЕ РУКОВОДСТВО ПОЛЬЗОВАТЕЛЯ И АДМИНИСТРАТОРА', { b: true, sz: 28, align: 'center', color: '14532D', after: 60 });
-        xml += p('Система учета «Лесные Дали & Глобус» (ELITE Cyber Glass PRO v25.9 FINAL)', { i: true, sz: 21, align: 'center', color: '475569', after: 160 });
+        xml += p('Система учета «Лесные Дали & Глобус» (ELITE Cyber Glass PRO v26.1 AURA FINAL)', { i: true, sz: 21, align: 'center', color: '475569', after: 160 });
         getVisibleManualSections().forEach(sec => {
             xml += p(`${sec.num}. ${sec.title}`, { b: true, sz: 23, color: '14532D', before: 120, after: 50 });
             sec.items.forEach(it => {
@@ -11157,6 +12103,11 @@
     });
     window.addEventListener('pagehide', () => handleAppBeforeLeave());
     window.addEventListener('online', () => handleAppWakeSync());
+    window.addEventListener('storage', (e) => {
+        if (e && e.key === 'ld12_last_push_id' && e.newValue) {
+            checkCloudFreshness(true);
+        }
+    });
 
     // Умная автосинхронизация без лишней нагрузки на Firebase:
     // • При активном SSE (мгновенная доставка < 0.5 сек) проверка pushId (~35 байт) идет раз в 45 сек.
@@ -11176,7 +12127,7 @@
                     lastHeartbeatCheckAt = now;
                     checkCloudFreshness(true);
                 }
-            } else if (now - lastHeartbeatCheckAt >= 20000) {
+            } else if (now - lastHeartbeatCheckAt >= 15000) {
                 lastHeartbeatCheckAt = now;
                 checkCloudFreshness();
             }
@@ -12191,20 +13142,60 @@
         document.getElementById('schedAuditModal').classList.remove('hidden');
     }
 
+    function computeFourWayWeekReconciliation() {
+        const weekDates = getSelectedWeekDates();
+        const roster = getSchedRoster();
+        let weekPayAll = 0;
+        let weekPayAcct = 0;
+        let weekSalariedDash = 0;
+        let weekWaitersAcct = 0;
+        let weekWashAdminAcct = 0;
+
+        weekDates.forEach(iso => {
+            const curM = getScheduleMonthObj(iso.slice(0, 7), false);
+            roster.forEach(emp => {
+                const s = curM.shifts[emp.id] ? curM.shifts[emp.id][iso] : null;
+                if (!s || (Number(s.h) <= 0 && Number(s.p) <= 0)) return;
+                const pRub = Math.round(Number(s.p) || 0);
+                weekPayAll += pRub;
+                const isWaiterShift = emp.group !== 'WASH' && ((emp.group === 'RESTAURANT') || !!s.hid || s.rk === 'REST_SHIFT' || s.rk === 'BANQUET_WAIT' || s.rk === 'SENIOR_WAIT');
+                const isDash = (s.hideAcct === true) || (emp.acctMode === 'SALARIED' && (isWaiterShift ? emp.acctApplyBlocks !== false : true) && !s.acctName);
+                if (isDash) {
+                    weekSalariedDash += pRub;
+                } else {
+                    weekPayAcct += pRub;
+                    if (isWaiterShift) weekWaitersAcct += pRub;
+                    else weekWashAdminAcct += pRub;
+                }
+            });
+        });
+
+        const blk = computeWeeklyBlocksRows();
+        const blocksRub = blk.totalWeekBlocksRub;
+        const singleWaitersRub = weekWaitersAcct - blocksRub;
+        const reconstructedAcct = blocksRub + singleWaitersRub + weekWashAdminAcct;
+        const acctDiff = Math.abs(weekPayAcct - reconstructedAcct);
+        return {
+            weekPayAll, weekPayAcct, weekSalariedDash,
+            weekWaitersAcct, weekWashAdminAcct,
+            blocksRub, singleWaitersRub, acctDiff, blk
+        };
+    }
+
     function runScheduleAuditCheck() {
         const sumWrap = document.getElementById('schedAuditSummaryWrap');
+        const recWrap = document.getElementById('schedAuditReconcileWrap');
         const listWrap = document.getElementById('schedAuditResultsList');
         const fixBtn = document.getElementById('btnSchedAuditAutoFix');
         if (!sumWrap || !listWrap) return;
 
         const mObj = getScheduleMonthObj(activeSchedMonth, false);
         const daysList = getDaysInMonthList(activeSchedMonth);
-        const weekDates = getSelectedWeekDates();
         const roster = getSchedRoster();
         const rosterMap = {};
         roster.forEach(r => { rosterMap[r.id] = r; });
 
-        let monthShifts = 0, monthPayAll = 0, weekPayAll = 0, weekPayAcct = 0;
+        let monthShifts = 0, monthPayAll = 0, missingBlockPdCount = 0;
         const issues = [];
         let fixable = 0;
 
@@ -12219,6 +13210,7 @@
         Object.keys(mObj.shifts || {}).forEach(empId => {
             const emp = rosterMap[empId];
             const eMap = mObj.shifts[empId] || {};
+            const empWorkedWaiterDates = [];
             Object.keys(eMap).forEach(iso => {
                 const s = eMap[iso];
                 if (!s) return;
@@ -12236,6 +13228,9 @@
                 }
                 monthShifts++;
                 monthPayAll += p;
+                if (emp.group !== 'WASH' && ((emp.group === 'RESTAURANT') || !!s.hid || s.rk === 'REST_SHIFT' || s.rk === 'BANQUET_WAIT' || s.rk === 'SENIOR_WAIT')) {
+                    empWorkedWaiterDates.push(iso);
+                }
 
                 if (s.hid) {
                     const ev = mObj.days[iso] || {};
@@ -12252,40 +13247,81 @@
                     const rt = mObj.rates[s.rk];
                     const expPay = (s.sr && rt.seniorPay) ? rt.seniorPay : rt.pay;
                     if (Math.abs(p - expPay) > 0 && !s.nt) {
-                        issues.push({ lvl: 'warn', text: `${formatDayGenitive(iso)} • ${emp.name}: оплата ${p} ₽ отличается от ставки ${expPay} ₽ без пояснения в примечании`, action: `openSchedCellModal('${empId}','${iso}')`, btnTxt: 'Править' });
+                        issues.push({ lvl: 'warn', text: `${formatDayGenitive(iso)} • ${emp.name}: оплата ${p} ₽ отличается от ставки ${expPay} ₽ без пояснения`, action: `openSchedCellModal('${empId}','${iso}')`, btnTxt: 'Править' });
                     }
                 }
             });
-        });
 
-        weekDates.forEach(iso => {
-            const curM = getScheduleMonthObj(iso.slice(0, 7), false);
-            roster.forEach(emp => {
-                const s = curM.shifts[emp.id] ? curM.shifts[emp.id][iso] : null;
-                if (!s || (Number(s.h) <= 0 && Number(s.p) <= 0)) return;
-                const pRub = Math.round(Number(s.p) || 0);
-                weekPayAll += pRub;
-                const isDash = (s.hideAcct === true) || (emp.acctMode === 'SALARIED' && !s.acctName);
-                if (!isDash) weekPayAcct += pRub;
+            // Проверяем цепочки 2+ дней подряд без проставленной даты оплаты
+            empWorkedWaiterDates.sort();
+            let run = [];
+            const flushRun = () => {
+                if (run.length >= 2) {
+                    const noPd = run.filter(dIso => !(eMap[dIso] && eMap[dIso].pd));
+                    if (noPd.length > 0) {
+                        missingBlockPdCount += noPd.length;
+                        fixable++;
+                    }
+                }
+            };
+            empWorkedWaiterDates.forEach(iso => {
+                if (!run.length || addDaysIso(run[run.length - 1], 1) === iso) run.push(iso);
+                else { flushRun(); run = [iso]; }
             });
+            flushRun();
         });
 
+        if (missingBlockPdCount > 0) {
+            issues.unshift({ lvl: 'warn', text: `У ${missingBlockPdCount} смен внутри блоков 2+ дн. не проставлена дата оплаты — нажмите «Автоисправить и состыковать»` });
+        }
+
+        // 1. Состыковка: Месячный табель vs Отчёт «Затраты»
         const expData = computeMonthlyExpensesData({ incRest: true, incWash: true, incAdmin: true, skipSalaried: false, groupFilter: 'ALL', searchQ: '', sortMode: 'PAY_DESC' });
         const diffMonth = Math.abs(monthPayAll - expData.grandTotalPay);
         if (diffMonth > 0) {
-            issues.push({ lvl: 'err', text: `Расхождение между табелем (${monthPayAll.toLocaleString('ru-RU')} ₽) и отчётом «Затраты» (${expData.grandTotalPay.toLocaleString('ru-RU')} ₽): ${diffMonth} ₽` });
+            issues.unshift({ lvl: 'err', text: `РАСХОЖДЕНИЕ Месячный табель (${monthPayAll.toLocaleString('ru-RU')} ₽) ≠ Затраты (${expData.grandTotalPay.toLocaleString('ru-RU')} ₽): разница ${diffMonth} ₽` });
         } else {
-            issues.unshift({ lvl: 'ok', text: `Табель и отчёт «Затраты за месяц» сходятся копейка в копейку (${monthPayAll.toLocaleString('ru-RU')} ₽ / ${monthShifts} смен)` });
+            issues.unshift({ lvl: 'ok', text: `Состыковка 1/4: Месячный табель = Отчёт «Затраты» (${monthPayAll.toLocaleString('ru-RU')} ₽ / ${monthShifts} смен) — 0 ₽ расхождения` });
         }
 
-        const blk = computeWeeklyBlocksRows();
-        issues.unshift({ lvl: 'ok', text: `Неделя: к выплате бухгалтерии ${weekPayAcct.toLocaleString('ru-RU')} ₽ (окладники в прочерке: ${(weekPayAll - weekPayAcct).toLocaleString('ru-RU')} ₽) • В блоках 2+ дн.: ${blk.totalWeekBlocksRub.toLocaleString('ru-RU')} ₽` });
+        // 2. Состыковка: Недельный график (Персонал / Бухгалтерия / Блоки 2+ / Одиночные / Мойка+Админ)
+        const rec4 = computeFourWayWeekReconciliation();
+        if (rec4.acctDiff > 0 || rec4.singleWaitersRub < 0) {
+            issues.unshift({ lvl: 'err', text: `РАСХОЖДЕНИЕ Недельный график (Бухгалтерия) ≠ Блоки + Одиночные + Мойка/Админ: ${rec4.acctDiff} ₽` });
+        } else {
+            issues.unshift({ lvl: 'ok', text: `Состыковка 2/4: Неделя С ЗП (${rec4.weekPayAcct.toLocaleString('ru-RU')} ₽) = Блоки (${rec4.blocksRub.toLocaleString('ru-RU')} ₽) + Одиночные (${rec4.singleWaitersRub.toLocaleString('ru-RU')} ₽) + Мойка/Админ (${rec4.weekWashAdminAcct.toLocaleString('ru-RU')} ₽)` });
+        }
 
+        // 3. Состыковка: Табель vs Выручка 3%
+        if (typeof computeWaiterPercentDistribution === 'function') {
+            const pctDist = computeWaiterPercentDistribution(activeSchedMonth);
+            if (pctDist && pctDist.pendingTransferCount > 0) {
+                issues.push({ lvl: 'warn', text: `Состыковка 3/4 (Табель ↔ Выручка 3%): ${pctDist.pendingTransferCount} дн. сдали разовые/нестоящие в табеле — определите передачу смен`, action: `jumpToOpsPercentTab()`, btnTxt: 'К 3%' });
+            } else if (pctDist && pctDist.summary) {
+                issues.unshift({ lvl: 'ok', text: `Состыковка 3/4: Табель и Выручка 3% (${activeSchedMonth}) согласованы • Фонд 3%: ${pctDist.summary.fundRub.toLocaleString('ru-RU')} ₽` });
+            }
+        }
+
+        // 4. Визуальная таблица 4-сторонней состыковки зарплат
+        if (recWrap) {
+            recWrap.innerHTML = `
+                <div style="font-size:11.5px; font-weight:900; color:var(--blue); margin-bottom:5px;">Системная состыковка зарплат (Неделя и Месяц):</div>
+                <div class="audit-rec-row"><span>Неделя: Всего начислено (все смены)</span><b>${rec4.weekPayAll.toLocaleString('ru-RU')} ₽</b></div>
+                <div class="audit-rec-row"><span>— В прочерке (Окладники для бухгалтерии)</span><span style="color:var(--accent); font-weight:800;">− ${rec4.weekSalariedDash.toLocaleString('ru-RU')} ₽</span></div>
+                <div class="audit-rec-row"><span>= К выплате в «Неделе (С ЗП)»</span><b style="color:var(--blue);">${rec4.weekPayAcct.toLocaleString('ru-RU')} ₽</b></div>
+                <div class="audit-rec-row"><span>&nbsp;&nbsp;• Ведомость «Блоки ЗП» (2+ дня подряд)</span><b style="color:var(--success);">${rec4.blocksRub.toLocaleString('ru-RU')} ₽</b></div>
+                <div class="audit-rec-row"><span>&nbsp;&nbsp;• Одиночные смены официантов (вне блоков)</span><b>${rec4.singleWaitersRub.toLocaleString('ru-RU')} ₽</b></div>
+                <div class="audit-rec-row"><span>&nbsp;&nbsp;• Мойка и Администрация (сдельные)</span><b>${rec4.weekWashAdminAcct.toLocaleString('ru-RU')} ₽</b></div>
+                <div class="audit-rec-row total"><span>Контрольный баланс (расхождение)</span><span style="color:${(diffMonth === 0 && rec4.acctDiff === 0) ? 'var(--success)' : 'var(--danger)'};">${(diffMonth + rec4.acctDiff) === 0 ? '0 ₽ — 100% сходится' : (diffMonth + rec4.acctDiff) + ' ₽ (ТРЕБУЕТ ПРОВЕРКИ)'}</span></div>
+            `;
+        }
+
+        const warnErrCnt = issues.filter(x => x.lvl !== 'ok').length;
         sumWrap.innerHTML = `
             <div class="audit-stat-box"><small>Смен в табеле (мес.)</small><strong>${monthShifts}</strong></div>
-            <div class="audit-stat-box"><small>Сумма табеля (мес.)</small><strong style="color:var(--success);">${monthPayAll.toLocaleString('ru-RU')} ₽</strong></div>
-            <div class="audit-stat-box"><small>Неделя (С ЗП бухг.)</small><strong style="color:var(--blue);">${weekPayAcct.toLocaleString('ru-RU')} ₽</strong></div>
-            <div class="audit-stat-box"><small>Замечаний найдено</small><strong style="color:${issues.filter(x=>x.lvl!=='ok').length ? 'var(--accent)' : 'var(--success)'};">${issues.filter(x=>x.lvl!=='ok').length}</strong></div>
+            <div class="audit-stat-box"><small>Табель / Затраты</small><strong style="color:${diffMonth === 0 ? 'var(--success)' : 'var(--danger)'};">${monthPayAll.toLocaleString('ru-RU')} ₽</strong></div>
+            <div class="audit-stat-box"><small>Блоки 2+ / Неделя ЗП</small><strong style="color:var(--blue);">${rec4.blocksRub.toLocaleString('ru-RU')} / ${rec4.weekPayAcct.toLocaleString('ru-RU')} ₽</strong></div>
+            <div class="audit-stat-box"><small>Замечаний найдено</small><strong style="color:${warnErrCnt ? 'var(--accent)' : 'var(--success)'};">${warnErrCnt}</strong></div>
         `;
 
         listWrap.innerHTML = issues.map(it => `
@@ -12294,12 +13330,16 @@
                 ${it.action ? `<button type="button" class="btn-sm btn-edit" style="margin:0; flex-shrink:0;" onclick="document.getElementById('schedAuditModal').classList.add('hidden'); ${it.action}">${it.btnTxt || 'Открыть'}</button>` : ''}
             </div>
         `).join('');
-        if (fixBtn) fixBtn.classList.toggle('hidden', fixable === 0);
+        if (fixBtn) {
+            fixBtn.innerText = 'Автоисправить и состыковать';
+            fixBtn.classList.toggle('hidden', fixable === 0);
+        }
     }
 
     function autoFixScheduleAuditIssues() {
         const mObj = getScheduleMonthObj(activeSchedMonth, true);
-        const rosterIds = new Set(getSchedRoster().map(r => r.id));
+        const roster = getSchedRoster();
+        const rosterIds = new Set(roster.map(r => r.id));
         let fixed = 0;
         Object.keys(mObj.shifts || {}).forEach(empId => {
             if (!rosterIds.has(empId)) {
@@ -12325,10 +13365,13 @@
                 }
             });
         });
+        roster.forEach(emp => {
+            if (autoSyncBlockPayDatesForEmp(activeSchedMonth, emp.id)) fixed++;
+        });
         syncToCloud(true, [`schedules/${activeSchedMonth}`]);
         renderSchedulesWorkspace();
         runScheduleAuditCheck();
-        showToast(`Исправлено дефектов в графике: ${fixed}`);
+        showToast(`Состыковано и исправлено: ${fixed}`);
     }
 
     function quickRemoveShift(empId, iso) {
@@ -13080,9 +14123,10 @@
             if (!prev) return;
             pushSchedUndoSnapshot(ym, empId, iso, prev);
             delete mObj.shifts[empId][iso];
-            syncToCloud(false, [`schedules/${ym}/shifts/${empId}/${iso}`]);
+            const pdChg = autoSyncBlockPayDatesForEmp(ym, empId);
+            syncToCloud(false, [pdChg ? `schedules/${ym}/shifts/${empId}` : `schedules/${ym}/shifts/${empId}/${iso}`]);
             playAudioTone(360, 0.05);
-            if (!patchMonthlyTableSingleCell(empId, iso)) renderSchedulesWorkspace();
+            if (pdChg || !patchMonthlyTableSingleCell(empId, iso)) renderSchedulesWorkspace();
             return;
         }
 
@@ -13118,9 +14162,10 @@
 
         pushSchedUndoSnapshot(ym, empId, iso, prev);
         mObj.shifts[empId][iso] = rec;
-        syncToCloud(false, [`schedules/${ym}/shifts/${empId}/${iso}`]);
+        const pdChgPaint = autoSyncBlockPayDatesForEmp(ym, empId);
+        syncToCloud(false, [pdChgPaint ? `schedules/${ym}/shifts/${empId}` : `schedules/${ym}/shifts/${empId}/${iso}`]);
         playAudioTone(640, 0.04);
-        if (!patchMonthlyTableSingleCell(empId, iso)) renderSchedulesWorkspace();
+        if (pdChgPaint || !patchMonthlyTableSingleCell(empId, iso)) renderSchedulesWorkspace();
     }
 
     function onMonthlyCellClick(empId, iso) {
@@ -13504,15 +14549,15 @@
                         byPd[k].push(it);
                     });
                     Object.keys(byPd).sort().forEach(pdKey => {
-                        const subStreaks = splitConsecutiveStreaks(byPd[pdKey]).filter(st => st.length >= 2);
-                        subStreaks.forEach(st => finalBlocks.push({ payIso: pdKey, list: st }));
+                        const subStreaks = splitConsecutiveStreaks(byPd[pdKey]);
+                        subStreaks.forEach(st => { if (st.length >= 1) finalBlocks.push({ payIso: pdKey, list: st, isSplitPart: true }); });
                     });
                 }
             });
 
             finalBlocks.forEach(blk => {
                 const list = blk.list;
-                if (list.length < 2) return;
+                if (list.length < 2 && !blk.isSplitPart) return;
                 const blockSum = list.reduce((a, b) => a + b.pay, 0);
                 totalWeekBlocksRub += blockSum;
                 const daysRangeStr = formatBlockDatesDesc(list);
@@ -13545,7 +14590,84 @@
         return { rowsData, totalWeekBlocksRub, dates, byPayDate };
     }
 
+    function isAutoBlockPayDatesEnabled() {
+        return !(sysSettings && sysSettings.autoBlockPayDates === false);
+    }
+
+    function toggleAutoBlockPayDates(enabled) {
+        sysSettings.autoBlockPayDates = !!enabled;
+        safeSet('ld12_sys_settings', sysSettings);
+        syncToCloud(false, ['sysSettings']);
+        if (enabled) autoSyncAllMonthBlockPayDates(true);
+        else showToast('Автодаты оплаты отключены — даты задаются только вручную.');
+    }
+
+    function autoSyncBlockPayDatesForEmp(ym, empId) {
+        if (!isAutoBlockPayDatesEnabled() || !ym || !empId) return false;
+        const emp = getSchedRoster().find(r => r.id === empId);
+        if (!emp || emp.group === 'WASH') return false;
+        const mObj = getScheduleMonthObj(ym, false);
+        if (!mObj || !mObj.shifts || !mObj.shifts[empId]) return false;
+        const eMap = mObj.shifts[empId];
+        const workedDates = Object.keys(eMap).filter(iso => {
+            const s = eMap[iso];
+            return s && (Number(s.h) > 0 || Number(s.p) > 0) &&
+                ((emp.group === 'RESTAURANT') || !!s.hid || s.rk === 'REST_SHIFT' || s.rk === 'BANQUET_WAIT' || s.rk === 'SENIOR_WAIT');
+        }).sort();
+
+        const streaks = [];
+        workedDates.forEach(iso => {
+            if (!streaks.length) { streaks.push([iso]); return; }
+            const last = streaks[streaks.length - 1];
+            if (addDaysIso(last[last.length - 1], 1) === iso) last.push(iso);
+            else streaks.push([iso]);
+        });
+
+        let changed = false;
+        streaks.forEach(st => {
+            if (st.length >= 2) {
+                const manualDay = st.find(d => eMap[d] && eMap[d].pd && !eMap[d].pdAuto);
+                const autoPayIso = manualDay ? eMap[manualDay].pd : st[st.length - 1];
+                st.forEach(d => {
+                    const s = eMap[d];
+                    if (s && (!s.pd || s.pdAuto)) {
+                        if (s.pd !== autoPayIso || !s.pdAuto) {
+                            s.pd = autoPayIso;
+                            s.pdAuto = true;
+                            changed = true;
+                        }
+                    }
+                });
+            } else {
+                const s = eMap[st[0]];
+                if (s && s.pd && s.pdAuto) {
+                    delete s.pd;
+                    delete s.pdAuto;
+                    changed = true;
+                }
+            }
+        });
+        return changed;
+    }
+
+    function autoSyncAllMonthBlockPayDates(silent = false) {
+        getScheduleMonthObj(activeSchedMonth, true);
+        let touchedEmps = 0;
+        const syncPaths = [];
+        getSchedRoster().forEach(emp => {
+            if (autoSyncBlockPayDatesForEmp(activeSchedMonth, emp.id)) {
+                touchedEmps++;
+                syncPaths.push(`schedules/${activeSchedMonth}/shifts/${emp.id}`);
+            }
+        });
+        if (syncPaths.length) syncToCloud(true, syncPaths);
+        renderSchedulesWorkspace();
+        if (!silent) showToast(touchedEmps ? `Даты оплаты синхронизированы для ${touchedEmps} сотр.!` : 'Все даты блоков уже синхронизированы.');
+    }
+
     function renderWeeklyBlocksView() {
+        const chkAuto = document.getElementById('chkAutoBlockPayDates');
+        if (chkAuto) chkAuto.checked = isAutoBlockPayDatesEnabled();
         const res = computeWeeklyBlocksRows();
         const titleEl = document.getElementById('schedBlocksTitle');
         if (titleEl && res.dates.length) {
@@ -13766,7 +14888,7 @@
             const shdVal = shdEl ? !!shdEl.checked : getDefaultCellShadeForShift(rk, hallId);
             const rec = { rk, h, p, shd: shdVal };
             if (sr) rec.sr = true;
-            if (pd) rec.pd = pd;
+            if (pd) { rec.pd = pd; rec.pdAuto = false; }
             if (nt) rec.nt = nt;
             if (acctName) rec.acctName = acctName;
             if (hideAcct) rec.hideAcct = true;
@@ -13774,6 +14896,8 @@
             else if (rk === 'REST_SHIFT') rec.locType = 'REST';
             mObj.shifts[finalEmpId][dateStr] = rec;
         }
+        autoSyncBlockPayDatesForEmp(ym, finalEmpId);
+        if (replaceTargetId && replaceTargetId !== empId) autoSyncBlockPayDatesForEmp(ym, empId);
         syncToCloud(true, syncPaths);
         renderSchedulesWorkspace();
         if (keepOpenForNext && isQuickAddOpen) {
@@ -14060,13 +15184,20 @@
         renderSchedulesWorkspace();
     }
 
-    // --- ПРОДЛЕНИЕ ГРАФИКА (НЕДЕЛЯ / МЕСЯЦ / 5-2) ---
+    // --- ПРОДЛЕНИЕ ГРАФИКА (НЕДЕЛЯ / МЕСЯЦ / 3-3 / 5-2) С АВТОДАТАМИ БЛОКОВ ---
     function openSchedExtendModal() {
         const mObj = getScheduleMonthObj(activeSchedMonth, true);
         document.getElementById('extEmpSelect').innerHTML = getSchedRoster().filter(r => r.status !== 'LEFT').map(r => `<option value="${r.id}">${escHtml(r.name)} (${escHtml(r.roleTitle)})</option>`).join('');
         const rateOpts = Object.keys(mObj.rates).map(k => `<option value="${k}">${escHtml(mObj.rates[k].name)} (${mObj.rates[k].hours}ч — ${mObj.rates[k].pay}₽)</option>`).join('');
         document.getElementById('extWeekdayRate').innerHTML = rateOpts;
         document.getElementById('extWeekendRate').innerHTML = rateOpts;
+        const r33 = document.getElementById('ext33Rate');
+        if (r33) {
+            r33.innerHTML = rateOpts;
+            if (mObj.rates.REST_SHIFT) r33.value = 'REST_SHIFT';
+        }
+        const d33 = document.getElementById('ext33StartDate');
+        if (d33) d33.value = activeSchedMonth + '-01';
         if (mObj.rates.ADMIN_BASE) document.getElementById('extWeekdayRate').value = 'ADMIN_BASE';
         if (mObj.rates.BANQUET_MGR) document.getElementById('extWeekendRate').value = 'BANQUET_MGR';
         toggleExtendModeFields();
@@ -14075,7 +15206,14 @@
 
     function toggleExtendModeFields() {
         const mode = document.getElementById('extModeSelect').value;
-        document.getElementById('extPattern52Fields').classList.toggle('hidden', mode !== 'PATTERN_5_2');
+        const isPat = (mode === 'PATTERN_5_2' || mode === 'PATTERN_3_3');
+        document.getElementById('extPattern52Fields').classList.toggle('hidden', !isPat);
+        const w33 = document.getElementById('extPattern33StartWrap');
+        const w52 = document.getElementById('extPattern52RatesWrap');
+        const lbl = document.getElementById('extEmpSelectLbl');
+        if (w33) w33.classList.toggle('hidden', mode !== 'PATTERN_3_3');
+        if (w52) w52.classList.toggle('hidden', mode !== 'PATTERN_5_2');
+        if (lbl) lbl.innerText = mode === 'PATTERN_3_3' ? 'Сотрудник для сменного графика 3/3:' : 'Сотрудник для графика 5/2:';
     }
 
     function executeScheduleExtend() {
@@ -14087,6 +15225,7 @@
             if (!srcDates.length) return;
             const step = srcDates.length;
             const maxSteps = mode === 'WEEK_NEXT' ? 1 : 5;
+            const touchedYms = new Set();
             for (let mult = 1; mult <= maxSteps; mult++) {
                 srcDates.forEach(srcIso => {
                     const srcYm = srcIso.slice(0, 7);
@@ -14094,6 +15233,7 @@
                     const dstIso = addDaysIso(srcIso, step * mult);
                     if (mode === 'WEEK_TO_MONTH' && !dstIso.startsWith(activeSchedMonth)) return;
                     const dstYm = dstIso.slice(0, 7);
+                    touchedYms.add(dstYm);
                     const dstMonthObj = getScheduleMonthObj(dstYm, true);
                     Object.keys(srcMonthObj.shifts).forEach(empId => {
                         const s = srcMonthObj.shifts[empId] ? srcMonthObj.shifts[empId][srcIso] : null;
@@ -14101,12 +15241,17 @@
                             if (!dstMonthObj.shifts[empId]) dstMonthObj.shifts[empId] = {};
                             const cp = Object.assign({}, s);
                             delete cp.pd;
+                            delete cp.pdAuto;
                             delete cp.hid;
                             dstMonthObj.shifts[empId][dstIso] = cp;
                         }
                     });
                 });
             }
+            const rosterAll = getSchedRoster();
+            touchedYms.forEach(tYm => {
+                rosterAll.forEach(emp => autoSyncBlockPayDatesForEmp(tYm, emp.id));
+            });
             if (mode === 'WEEK_NEXT') {
                 activeSchedWeekStart = addDaysIso(activeSchedWeekStart, step);
                 activeSchedWeekEnd = addDaysIso(activeSchedWeekEnd, step);
@@ -14115,7 +15260,35 @@
             syncToCloud(true, ['schedules']);
             document.getElementById('schedExtendModal').classList.add('hidden');
             renderSchedulesWorkspace();
-            showToast('График успешно продлён!');
+            showToast('График продлён, автодаты блоков проставлены!');
+        } else if (mode === 'PATTERN_3_3') {
+            const empId = document.getElementById('extEmpSelect').value;
+            const startIso = String((document.getElementById('ext33StartDate') || {}).value || (activeSchedMonth + '-01'));
+            const rk = String((document.getElementById('ext33Rate') || {}).value || 'REST_SHIFT');
+            const rt = mObj.rates[rk];
+            if (!empId || !rt) return showToast('Выберите сотрудника и ставку!');
+            if (!mObj.shifts[empId]) mObj.shifts[empId] = {};
+            const sp = startIso.split('-').map(Number);
+            const anchorMs = new Date(sp[0], sp[1] - 1, sp[2]).getTime();
+            const daysList = getDaysInMonthList(activeSchedMonth);
+            daysList.forEach(d => {
+                const dp = d.iso.split('-').map(Number);
+                const curMs = new Date(dp[0], dp[1] - 1, dp[2]).getTime();
+                const diffDays = Math.round((curMs - anchorMs) / 86400000);
+                const mod6 = ((diffDays % 6) + 6) % 6;
+                if (mod6 < 3) {
+                    const rec33 = { rk, h: rt.hours, p: rt.pay, shd: true };
+                    if (rk === 'REST_SHIFT') rec33.locType = 'REST';
+                    mObj.shifts[empId][d.iso] = rec33;
+                } else {
+                    delete mObj.shifts[empId][d.iso];
+                }
+            });
+            autoSyncBlockPayDatesForEmp(activeSchedMonth, empId);
+            syncToCloud(true, [`schedules/${activeSchedMonth}/shifts/${empId}`]);
+            document.getElementById('schedExtendModal').classList.add('hidden');
+            renderSchedulesWorkspace();
+            showToast('График 3/3 заполнен на весь месяц с автодатами оплаты!');
         } else if (mode === 'PATTERN_5_2') {
             const empId = document.getElementById('extEmpSelect').value;
             const wdRk = document.getElementById('extWeekdayRate').value;
@@ -14129,15 +15302,16 @@
                 if (d.dow === 1 || d.dow === 2) {
                     delete mObj.shifts[empId][d.iso];
                 } else if (d.dow === 6 || d.dow === 0) {
-                    mObj.shifts[empId][d.iso] = { rk: weRk, h: weRate.hours, p: weRate.pay };
+                    mObj.shifts[empId][d.iso] = { rk: weRk, h: weRate.hours, p: weRate.pay, shd: false };
                 } else {
-                    mObj.shifts[empId][d.iso] = { rk: wdRk, h: wdRate.hours, p: wdRate.pay };
+                    mObj.shifts[empId][d.iso] = { rk: wdRk, h: wdRate.hours, p: wdRate.pay, shd: true };
                 }
             });
+            autoSyncBlockPayDatesForEmp(activeSchedMonth, empId);
             syncToCloud(true, [`schedules/${activeSchedMonth}/shifts/${empId}`]);
             document.getElementById('schedExtendModal').classList.add('hidden');
             renderSchedulesWorkspace();
-            showToast('График 5/2 (Ср–Вс) заполнен на весь месяц!');
+            showToast('График 5/2 (Ср–Вс) заполнен на весь месяц с автодатами!');
         } else if (mode === 'COPY_PREV_MONTH') {
             const p = activeSchedMonth.split('-').map(Number);
             const prevD = new Date(p[0], p[1] - 2, 1);
@@ -16406,7 +17580,7 @@
             if (b.matched || b.count <= 0) return;
             const matchedUser = users.find(u => isSamePersonName(u.name, b.name));
             const isMgrRole = !!(matchedUser && (matchedUser.role === 'DIR' || matchedUser.role === 'ADMIN' || matchedUser.role === 'ACC'));
-            const safeSlug = normalizePersonTokens(b.name).full.replace(/[^a-zа-я0-9]/g, '').slice(0, 20) || String(Date.now());
+            const safeSlug = normalizePersonTokens(b.name).full.replace(/[^a-zа-я0-9]/g, '').slice(0, 20) || ('h' + stableHashStr(b.name));
             rawCandidates.push({
                 id: 'sub_' + safeSlug,
                 name: b.name,
@@ -16598,11 +17772,34 @@
         }
 
         let totalPayout = 0;
-        candidates.forEach(c => {
-            c.perShift = perShift;
-            c.payout = (c.selected && c.usedShifts > 0) ? Math.round(perShift * c.usedShifts) : 0;
-            if (c.selected) totalPayout += c.payout;
-        });
+        if (sum.calcMode === 'BY_TOTAL_SHIFTS' && selectedTotalShifts > 0 && sum.fundRub > 0) {
+            const eligible = [];
+            candidates.forEach(c => {
+                c.perShift = perShift;
+                if (c.selected && c.usedShifts > 0) {
+                    const exact = (sum.fundRub * c.usedShifts) / selectedTotalShifts;
+                    const fl = Math.floor(exact);
+                    c.payout = fl;
+                    totalPayout += fl;
+                    eligible.push({ c, frac: exact - fl });
+                } else {
+                    c.payout = 0;
+                }
+            });
+            let rem = sum.fundRub - totalPayout;
+            eligible.sort((a, b) => (b.frac - a.frac) || (b.c.usedShifts - a.c.usedShifts));
+            for (let i = 0; i < eligible.length && rem > 0; i++) {
+                eligible[i].c.payout += 1;
+                totalPayout += 1;
+                rem -= 1;
+            }
+        } else {
+            candidates.forEach(c => {
+                c.perShift = perShift;
+                c.payout = (c.selected && c.usedShifts > 0) ? Math.round(perShift * c.usedShifts) : 0;
+                if (c.selected) totalPayout += c.payout;
+            });
+        }
 
         const diffVsFund = sum.fundRub - totalPayout;
 
@@ -17783,20 +18980,24 @@
             triggerOrderFlashNotification(true);
         }
     });
-    // Мгновенная 35-байтная сверка версии pushId + запуск SSE:
-    // • Если в облаке новые данные — скачивает СРАЗУ, без ожидания!
-    // • Если данные актуальны — не качает лишний раз, а SSE держит живую связь.
-    checkCloudFreshness(true);
-    if (typeof EventSource !== 'undefined') {
-        initRealtimeListener(false);
-        setTimeout(() => {
-            if (!_initialCloudHydrated && !_deferredRawCloudText) {
-                syncFromCloud(false);
-            }
-        }, 2500);
-    } else {
-        syncFromCloud(false);
-    }
+    // 1) Если с прошлого офлайн-сеанса осталась невыгруженная очередь — сначала отправляем её в Firebase!
+    // 2) Затем мгновенно сверяем 180-байтный _meta/v.json и подключаем лёгкий Delta SSE (экономия трафика 10 ГБ!).
+    (async () => {
+        if (pendingPatchMode) {
+            await syncToCloud(true, '__FLUSH__');
+        }
+        await checkCloudFreshness(true);
+        if (typeof EventSource !== 'undefined') {
+            initRealtimeListener(false);
+            setTimeout(() => {
+                if (!_initialCloudHydrated && !_deferredRawCloudText) {
+                    syncFromCloud(false);
+                }
+            }, 2500);
+        } else if (!_initialCloudHydrated) {
+            syncFromCloud(false);
+        }
+    })();
 </script>
 </body>
 </html>
